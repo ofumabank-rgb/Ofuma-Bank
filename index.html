@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -101,19 +100,17 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
 .link {
   color: #0752c5;
   font-weight: bold;
   cursor: pointer;
   text-align: center;
   margin-top: 22px;
-}
-
-.small {
-  font-size: 12px;
-  color: #7b8497;
-  text-align: center;
-  margin-top: 20px;
 }
 
 .dashboard-header {
@@ -170,8 +167,6 @@ button {
   margin: 20px 0 15px;
 }
 
-/* QUICK ACTIONS */
-
 .actions {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -192,8 +187,6 @@ button {
   font-size: 24px;
   margin-bottom: 8px;
 }
-
-/* SEND MONEY SECTION */
 
 .transfer-options {
   display: grid;
@@ -248,8 +241,6 @@ button {
   text-align: right;
   margin-top: 10px;
 }
-
-/* SERVICES */
 
 .service-list {
   display: grid;
@@ -313,13 +304,11 @@ button {
 
 <body>
 
-<!-- SPLASH SCREEN -->
 <section id="splash" class="screen blue center active">
   <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
   <p>Banking made simple.</p>
 </section>
 
-<!-- LOGIN SCREEN -->
 <section id="login" class="screen">
   <div class="auth-box">
     <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
@@ -328,24 +317,15 @@ button {
     <p class="subtitle">Sign in to your OFUMA BANK account.</p>
 
     <form onsubmit="loginUser(event)">
-      <label>Mobile Number</label>
-      <input
-        id="loginPhone"
-        type="tel"
-        placeholder="Enter mobile number"
-        maxlength="11"
-        autocomplete="tel"
-        required
-      >
+      <label>Phone Number or Email Address</label>
+      <input id="loginIdentifier" type="text"
+        placeholder="Enter phone number or email"
+        autocomplete="username" required>
 
       <label>Password</label>
-      <input
-        id="loginPassword"
-        type="password"
+      <input id="loginPassword" type="password"
         placeholder="Enter your password"
-        autocomplete="current-password"
-        required
-      >
+        autocomplete="current-password" required>
 
       <button type="submit">Sign In</button>
     </form>
@@ -356,7 +336,6 @@ button {
   </div>
 </section>
 
-<!-- REGISTRATION SCREEN -->
 <section id="register" class="screen">
   <div class="auth-box">
     <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
@@ -366,14 +345,9 @@ button {
 
     <form onsubmit="requestOTP(event)">
       <label>Mobile Number</label>
-      <input
-        id="registerPhone"
-        type="tel"
+      <input id="registerPhone" type="tel"
         placeholder="e.g. 08012345678"
-        maxlength="11"
-        autocomplete="tel"
-        required
-      >
+        maxlength="14" autocomplete="tel" required>
 
       <button type="submit">Continue</button>
     </form>
@@ -384,7 +358,6 @@ button {
   </div>
 </section>
 
-<!-- OTP SCREEN -->
 <section id="otp" class="screen">
   <div class="auth-box">
     <h1>Verify Mobile Number</h1>
@@ -392,71 +365,51 @@ button {
 
     <form onsubmit="verifyOTP(event)">
       <label>One-Time Password</label>
-      <input
-        id="otpCode"
-        type="text"
-        placeholder="Enter OTP"
-        maxlength="6"
-        inputmode="numeric"
-        required
-      >
+      <input id="otpCode" type="text"
+        placeholder="Enter OTP" maxlength="6"
+        inputmode="numeric" autocomplete="one-time-code" required>
 
       <button type="submit">Verify Number</button>
     </form>
+
+    <p class="link" onclick="resendOTP()">Resend OTP</p>
   </div>
 </section>
 
-<!-- PASSWORD SETUP SCREEN -->
 <section id="passwordSetup" class="screen">
   <div class="auth-box">
     <h1>Create Your Password</h1>
+    <p class="subtitle">Create a password for your account.</p>
 
     <form onsubmit="finishRegistration(event)">
       <label>Password</label>
-      <input
-        id="newPassword"
-        type="password"
-        minlength="8"
-        autocomplete="new-password"
-        required
-      >
+      <input id="newPassword" type="password"
+        minlength="8" autocomplete="new-password" required>
 
       <label>Confirm Password</label>
-      <input
-        id="confirmPassword"
-        type="password"
-        minlength="8"
-        autocomplete="new-password"
-        required
-      >
+      <input id="confirmPassword" type="password"
+        minlength="8" autocomplete="new-password" required>
 
       <button type="submit">Create Account</button>
     </form>
   </div>
 </section>
 
-<!-- CUSTOMER DASHBOARD -->
 <section id="dashboard" class="screen">
 
   <div class="dashboard-header">
     <img src="ofuma-logo.png" alt="OFUMA BANK">
-
-    <button
-      class="profile-button"
-      onclick="openVerification()"
-    >
+    <button class="profile-button" onclick="openVerification()">
       👤 Profile
     </button>
   </div>
 
-  <h2>Hello, Customer 👋</h2>
+  <h2 id="customerGreeting">Hello, Customer 👋</h2>
   <p class="subtitle">Welcome to OFUMA BANK</p>
 
   <div class="balance-card">
     <p class="balance-title">Available Balance</p>
-
     <div class="balance">₦0.00</div>
-
     <p class="account-number">
       ACCOUNT NUMBER:
       <strong id="accountNumber">—</strong>
@@ -470,12 +423,11 @@ button {
       <span>💸</span>Transfer
     </div>
 
-    <div class="action" onclick="window.location.href='deposit.html'">
+    <div class="action" onclick="goTo('deposit.html')">
       <span>➕</span>Add Money
     </div>
 
-    <!-- CONNECTED TO WITHDRAWAL PAGE -->
-    <div class="action" onclick="window.location.href='withdraw.html'">
+    <div class="action" onclick="goTo('withdraw.html')">
       <span>🏧</span>Withdraw
     </div>
 
@@ -484,39 +436,23 @@ button {
     </div>
   </div>
 
-  <!-- SEND MONEY OPTIONS -->
-
-  <p class="section-title" id="transferOptions">
-    Send Money
-  </p>
+  <p class="section-title" id="transferOptions">Send Money</p>
 
   <div class="transfer-options">
 
     <div class="transfer-option"
-         onclick="window.location.href='internal-transfer.html'">
-
+      onclick="goTo('internal-transfer.html')">
       <div class="transfer-icon">🏦</div>
-
       <strong>OFUMA Transfer</strong>
-
-      <p>
-        Send money instantly to another OFUMA BANK customer.
-      </p>
-
+      <p>Send money instantly to another OFUMA BANK customer.</p>
       <span class="arrow">→</span>
     </div>
 
     <div class="transfer-option"
-         onclick="window.location.href='transfer.html'">
-
+      onclick="goTo('transfer.html')">
       <div class="transfer-icon">💸</div>
-
       <strong>Other Banks</strong>
-
-      <p>
-        Transfer to OPay, PalmPay, Moniepoint and other banks.
-      </p>
-
+      <p>Transfer to OPay, PalmPay, Moniepoint and other banks.</p>
       <span class="arrow">→</span>
     </div>
 
@@ -566,7 +502,7 @@ button {
 
   <p class="section-title">Recent Transactions</p>
 
-  <div class="transaction" onclick="window.location.href='history.html'">
+  <div class="transaction" onclick="goTo('history.html')">
     No transactions yet.
     <p style="color:#0752c5;font-size:12px;margin-top:8px;">
       View transaction history →
@@ -575,84 +511,350 @@ button {
 
   <div class="bottom-nav">
     <span onclick="showScreen('dashboard')">🏠 Home</span>
-
-    <span onclick="window.location.href='history.html'">
-      📋 History
-    </span>
-
+    <span onclick="goTo('history.html')">📋 History</span>
     <span onclick="demoAction('Support')">💬 Support</span>
-
     <span onclick="logout()">🚪 Logout</span>
   </div>
 
 </section>
 
+<!-- Load Supabase before the application code -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL =
+  'https://emrvfmjhowpvntvizurx.supabase.co';
+
+const SUPABASE_KEY =
+  'sb_publishable_0UeTkyklnHo96_dc3zq0_g_ZiR9Q0a4';
+
+let supabaseClient = null;
+
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(screen => {
     screen.classList.remove('active');
   });
 
-  document.getElementById(id).classList.add('active');
+  const screen = document.getElementById(id);
+
+  if (screen) screen.classList.add('active');
 }
 
-function validNigerianPhone(phone) {
-  return /^0[789][01]\d{8}$/.test(phone);
+function goTo(page) {
+  window.location.href = page;
 }
 
-function requestOTP(event) {
+function normalizeNigerianPhone(phone) {
+  let value = phone.replace(/[\s\-()]/g, '');
+
+  if (/^0[789]\d{9}$/.test(value)) {
+    return '+234' + value.substring(1);
+  }
+
+  if (/^234[789]\d{9}$/.test(value)) {
+    return '+' + value;
+  }
+
+  if (/^\+234[789]\d{9}$/.test(value)) {
+    return value;
+  }
+
+  return null;
+}
+
+function getLocalPhone(phone) {
+  if (!phone) return '';
+
+  const digits = phone.replace(/\D/g, '');
+
+  if (digits.startsWith('234') && digits.length === 13) {
+    return '0' + digits.substring(3);
+  }
+
+  if (digits.length === 11 && digits.startsWith('0')) {
+    return digits;
+  }
+
+  return '';
+}
+
+function loadDashboard(user) {
+  const metadata = user.user_metadata || {};
+  const name = metadata.full_name || metadata.name || 'Customer';
+
+  document.getElementById('customerGreeting').textContent =
+    'Hello, ' + name + ' 👋';
+
+  const phone = metadata.local_phone || getLocalPhone(user.phone);
+
+  document.getElementById('accountNumber').textContent =
+    phone.length === 11 ? phone.substring(1) : '—';
+
+  showScreen('dashboard');
+}
+
+function requireSupabase() {
+  if (!supabaseClient) {
+    alert('The connection service did not load. Please refresh the page and try again.');
+    return false;
+  }
+  return true;
+}
+
+async function requestOTP(event) {
   event.preventDefault();
 
-  const phone = document.getElementById('registerPhone').value.trim();
+  if (!requireSupabase()) return;
 
-  if (!validNigerianPhone(phone)) {
-    alert('Enter a valid Nigerian mobile number.');
+  const button = event.submitter;
+
+  try {
+    const phoneInput =
+      document.getElementById('registerPhone').value.trim();
+
+    const phone = normalizeNigerianPhone(phoneInput);
+
+    if (!phone) {
+      alert('Enter a valid Nigerian mobile number.');
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Sending OTP...';
+
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      phone: phone,
+      options: {
+        shouldCreateUser: true,
+        data: {
+          local_phone: getLocalPhone(phone)
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    sessionStorage.setItem('ofuma_pending_phone', phone);
+
+    document.getElementById('otpCode').value = '';
+    showScreen('otp');
+
+    alert('OTP request sent. Check your phone.');
+
+  } catch (error) {
+    console.error(error);
+    alert('OTP request failed: ' + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Continue';
+  }
+}
+
+async function verifyOTP(event) {
+  event.preventDefault();
+
+  if (!requireSupabase()) return;
+
+  const button = event.submitter;
+
+  try {
+    const phone = sessionStorage.getItem('ofuma_pending_phone');
+    const token = document.getElementById('otpCode').value.trim();
+
+    if (!phone) {
+      alert('Please start registration again.');
+      showScreen('register');
+      return;
+    }
+
+    if (!/^\d{6}$/.test(token)) {
+      alert('Enter the six-digit OTP.');
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Verifying...';
+
+    const { data, error } = await supabaseClient.auth.verifyOtp({
+      phone: phone,
+      token: token,
+      type: 'sms'
+    });
+
+    if (error) throw error;
+
+    if (!data.user || !data.session) {
+      throw new Error('Verification did not create a session.');
+    }
+
+    showScreen('passwordSetup');
+
+    alert('Your phone number has been verified.');
+
+  } catch (error) {
+    console.error(error);
+    alert('Verification failed: ' + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Verify Number';
+  }
+}
+
+async function resendOTP() {
+  if (!requireSupabase()) return;
+
+  const phone = sessionStorage.getItem('ofuma_pending_phone');
+
+  if (!phone) {
+    alert('Please start registration again.');
+    showScreen('register');
     return;
   }
 
-  alert(
-    'OTP delivery is not connected yet. ' +
-    'A secure SMS provider and backend are required.'
-  );
-}
+  try {
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      phone: phone,
+      options: {
+        shouldCreateUser: true
+      }
+    });
 
-function verifyOTP(event) {
-  event.preventDefault();
+    if (error) throw error;
 
-  alert(
-    'OTP verification requires backend and SMS integration.'
-  );
-}
+    alert('OTP request sent again. Check your phone.');
 
-function finishRegistration(event) {
-  event.preventDefault();
-
-  const password = document.getElementById('newPassword').value;
-  const confirm = document.getElementById('confirmPassword').value;
-
-  if (password !== confirm) {
-    alert('Passwords do not match.');
-    return;
+  } catch (error) {
+    console.error(error);
+    alert('Could not resend OTP: ' + error.message);
   }
-
-  alert('Secure account creation is not connected yet.');
 }
 
-function loginUser(event) {
+async function finishRegistration(event) {
   event.preventDefault();
 
-  const phone = document.getElementById('loginPhone').value.trim();
+  if (!requireSupabase()) return;
 
-  if (!validNigerianPhone(phone)) {
-    alert('Enter a valid Nigerian mobile number.');
-    return;
+  const button = event.submitter;
+
+  try {
+    const password =
+      document.getElementById('newPassword').value;
+
+    const confirm =
+      document.getElementById('confirmPassword').value;
+
+    if (password.length < 8) {
+      alert('Password must contain at least 8 characters.');
+      return;
+    }
+
+    if (password !== confirm) {
+      alert('Passwords do not match.');
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Creating Account...';
+
+    const { data, error } =
+      await supabaseClient.auth.updateUser({
+        password: password
+      });
+
+    if (error) throw error;
+
+    if (!data.user) {
+      throw new Error('Account creation could not be completed.');
+    }
+
+    sessionStorage.removeItem('ofuma_pending_phone');
+
+    document.getElementById('newPassword').value = '';
+    document.getElementById('confirmPassword').value = '';
+
+    loadDashboard(data.user);
+
+    alert('Your OFUMA BANK account has been created.');
+
+  } catch (error) {
+    console.error(error);
+    alert('Account creation failed: ' + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Create Account';
   }
+}
 
-  alert('Login authentication is not connected yet.');
+async function loginUser(event) {
+  event.preventDefault();
+
+  if (!requireSupabase()) return;
+
+  const button = event.submitter;
+
+  try {
+    const identifier =
+      document.getElementById('loginIdentifier').value.trim();
+
+    const password =
+      document.getElementById('loginPassword').value;
+
+    let credentials;
+
+    if (identifier.includes('@')) {
+      credentials = {
+        email: identifier.toLowerCase(),
+        password: password
+      };
+    } else {
+      const phone = normalizeNigerianPhone(identifier);
+
+      if (!phone) {
+        alert('Enter a valid Nigerian phone number or email address.');
+        return;
+      }
+
+      credentials = {
+        phone: phone,
+        password: password
+      };
+    }
+
+    button.disabled = true;
+    button.textContent = 'Signing In...';
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword(credentials);
+
+    if (error) throw error;
+
+    if (!data.user) {
+      throw new Error('Customer account was not found.');
+    }
+
+    if (
+      identifier.includes('@') &&
+      !data.user.email_confirmed_at
+    ) {
+      await supabaseClient.auth.signOut();
+
+      alert('Please verify your email address before signing in with it.');
+      return;
+    }
+
+    loadDashboard(data.user);
+
+  } catch (error) {
+    console.error(error);
+    alert('Login failed: ' + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Sign In';
+  }
 }
 
 function openVerification() {
-  window.location.href = 'verification.html';
+  goTo('verification.html');
 }
 
 function openTransferOptions() {
@@ -663,19 +865,73 @@ function openTransferOptions() {
 }
 
 function demoAction(service) {
-  alert(
-    service +
-    ' will be available when banking services are connected.'
-  );
+  alert(service + ' will be available when the required services are connected.');
 }
 
-function logout() {
-  showScreen('login');
+async function logout() {
+  if (!requireSupabase()) return;
+
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    sessionStorage.removeItem('ofuma_pending_phone');
+
+    document.getElementById('loginPassword').value = '';
+
+    showScreen('login');
+
+  } catch (error) {
+    console.error(error);
+    alert('Logout failed: ' + error.message);
+  }
 }
 
-setTimeout(() => {
-  showScreen('login');
-}, 3000);
+async function initializeApp() {
+  showScreen('splash');
+
+  if (!window.supabase || !window.supabase.createClient) {
+    console.error('Supabase library failed to load.');
+
+    setTimeout(() => {
+      showScreen('login');
+      alert('Connection library could not load. Check your internet connection and refresh.');
+    }, 2000);
+
+    return;
+  }
+
+  try {
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
+
+    setTimeout(() => {
+      if (data.session && data.session.user) {
+        loadDashboard(data.session.user);
+      } else {
+        showScreen('login');
+      }
+    }, 2000);
+
+  } catch (error) {
+    console.error('Application startup error:', error);
+
+    setTimeout(() => {
+      showScreen('login');
+      alert('Unable to connect to OFUMA BANK. Please refresh and try again.');
+    }, 2000);
+  }
+}
+
+initializeApp();
 </script>
 
 </body>
