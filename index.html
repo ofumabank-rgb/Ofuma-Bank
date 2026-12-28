@@ -7,299 +7,49 @@
 <title>OFUMA BANK</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #f4f6fb;
-  color: #17213a;
-}
-
-.screen {
-  display: none;
-  min-height: 100vh;
-  padding: 25px 20px;
-}
-
-.screen.active {
-  display: flex;
-  flex-direction: column;
-}
-
-.blue {
-  background: #073b9b;
-  color: white;
-}
-
-.center {
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.logo {
-  width: 190px;
-  max-width: 75%;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin-bottom: 30px;
-}
-
-.auth-box {
-  width: 100%;
-  max-width: 420px;
-  margin: auto;
-}
-
-h1 {
-  font-size: 27px;
-  margin-bottom: 10px;
-}
-
-.subtitle {
-  color: #78839a;
-  line-height: 1.5;
-  margin-bottom: 28px;
-}
-
-label {
-  display: block;
-  font-size: 14px;
-  font-weight: bold;
-  margin: 17px 0 8px;
-}
-
-input {
-  width: 100%;
-  padding: 16px;
-  border: 1px solid #dce2ed;
-  border-radius: 10px;
-  outline: none;
-  font-size: 16px;
-  background: white;
-}
-
-input:focus {
-  border-color: #0752c5;
-}
-
-button {
-  width: 100%;
-  padding: 16px;
-  border: none;
-  border-radius: 10px;
-  background: #0752c5;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 22px;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .6;
-  cursor: not-allowed;
-}
-
-.link {
-  color: #0752c5;
-  font-weight: bold;
-  cursor: pointer;
-  text-align: center;
-  margin-top: 22px;
-}
-
-.dashboard-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 25px;
-}
-
-.dashboard-header img {
-  width: 115px;
-  height: auto;
-  object-fit: contain;
-}
-
-.profile-button {
-  border: none;
-  background: #eaf1ff;
-  color: #0752c5;
-  padding: 11px 14px;
-  border-radius: 9px;
-  width: auto;
-  margin: 0;
-  font-size: 13px;
-}
-
-.balance-card {
-  background: linear-gradient(135deg, #0646b5, #062b78);
-  color: white;
-  padding: 25px;
-  border-radius: 18px;
-  margin: 20px 0 25px;
-}
-
-.balance-title {
-  font-size: 14px;
-  opacity: .85;
-}
-
-.balance {
-  font-size: 30px;
-  font-weight: bold;
-  margin: 15px 0;
-}
-
-.account-number {
-  font-size: 13px;
-  letter-spacing: 1px;
-}
-
-.section-title {
-  font-size: 18px;
-  font-weight: bold;
-  margin: 20px 0 15px;
-}
-
-.actions {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-}
-
-.action {
-  background: white;
-  border-radius: 12px;
-  padding: 17px 5px;
-  text-align: center;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.action span {
-  display: block;
-  font-size: 24px;
-  margin-bottom: 8px;
-}
-
-.transfer-options {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.transfer-option {
-  background: white;
-  border: 1px solid #e4eaf4;
-  border-radius: 14px;
-  padding: 18px 12px;
-  cursor: pointer;
-  text-align: left;
-  min-width: 0;
-  transition: .2s;
-}
-
-.transfer-option:active {
-  transform: scale(.97);
-}
-
-.transfer-option .transfer-icon {
-  width: 45px;
-  height: 45px;
-  background: #eaf1ff;
-  border-radius: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 23px;
-  margin-bottom: 13px;
-}
-
-.transfer-option strong {
-  display: block;
-  color: #073b91;
-  font-size: 14px;
-  margin-bottom: 7px;
-}
-
-.transfer-option p {
-  color: #7b8497;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.transfer-option .arrow {
-  display: block;
-  color: #0752c5;
-  font-size: 20px;
-  text-align: right;
-  margin-top: 10px;
-}
-
-.service-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.service {
-  background: white;
-  padding: 17px 8px;
-  border-radius: 12px;
-  text-align: center;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.service span {
-  display: block;
-  font-size: 23px;
-  margin-bottom: 8px;
-}
-
-.transaction {
-  background: white;
-  padding: 17px;
-  border-radius: 12px;
-  margin-bottom: 10px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.bottom-nav {
-  display: flex;
-  justify-content: space-around;
-  background: white;
-  padding: 18px 5px;
-  margin: auto -20px -25px;
-  border-top: 1px solid #eee;
-  font-size: 12px;
-}
-
-.bottom-nav span {
-  cursor: pointer;
-}
-
-@media (max-width: 360px) {
-  .actions {
-    gap: 7px;
-  }
-
-  .transfer-options {
-    gap: 8px;
-  }
-
-  .transfer-option {
-    padding: 14px 9px;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f4f6fb;color:#17213a}
+.screen{display:none;min-height:100vh;padding:25px 20px}
+.screen.active{display:flex;flex-direction:column}
+.blue{background:#073b9b;color:white}
+.center{justify-content:center;align-items:center;text-align:center}
+.logo{width:190px;max-width:75%;height:auto;object-fit:contain;display:block;margin-bottom:30px}
+.auth-box{width:100%;max-width:420px;margin:auto}
+h1{font-size:27px;margin-bottom:10px}
+.subtitle{color:#78839a;line-height:1.5;margin-bottom:28px}
+label{display:block;font-size:14px;font-weight:bold;margin:17px 0 8px}
+input{width:100%;padding:16px;border:1px solid #dce2ed;border-radius:10px;outline:none;font-size:16px;background:white}
+input:focus{border-color:#0752c5}
+button{width:100%;padding:16px;border:none;border-radius:10px;background:#0752c5;color:white;font-size:16px;font-weight:bold;margin-top:22px;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+.link{color:#0752c5;font-weight:bold;cursor:pointer;text-align:center;margin-top:22px}
+.dashboard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.dashboard-header img{width:115px;height:auto;object-fit:contain}
+.profile-button{border:none;background:#eaf1ff;color:#0752c5;padding:11px 14px;border-radius:9px;width:auto;margin:0;font-size:13px}
+.kyc-notice{background:#fff4d9;border:1px solid #f0d58d;color:#77520b;padding:16px;border-radius:12px;margin:15px 0;line-height:1.5;font-size:13px}
+.kyc-notice button{margin-top:12px;padding:11px;font-size:13px}
+.balance-card{background:linear-gradient(135deg,#0646b5,#062b78);color:white;padding:25px;border-radius:18px;margin:20px 0 25px}
+.balance-title{font-size:14px;opacity:.85}
+.balance{font-size:30px;font-weight:bold;margin:15px 0}
+.account-number{font-size:13px;letter-spacing:1px}
+.section-title{font-size:18px;font-weight:bold;margin:20px 0 15px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.action{background:white;border-radius:12px;padding:17px 5px;text-align:center;font-size:12px;cursor:pointer}
+.action span{display:block;font-size:24px;margin-bottom:8px}
+.transfer-options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.transfer-option{background:white;border:1px solid #e4eaf4;border-radius:14px;padding:18px 12px;cursor:pointer;text-align:left;min-width:0;transition:.2s}
+.transfer-option:active{transform:scale(.97)}
+.transfer-option .transfer-icon{width:45px;height:45px;background:#eaf1ff;border-radius:12px;display:flex;justify-content:center;align-items:center;font-size:23px;margin-bottom:13px}
+.transfer-option strong{display:block;color:#073b91;font-size:14px;margin-bottom:7px}
+.transfer-option p{color:#7b8497;font-size:11px;line-height:1.5}
+.transfer-option .arrow{display:block;color:#0752c5;font-size:20px;text-align:right;margin-top:10px}
+.service-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.service{background:white;padding:17px 8px;border-radius:12px;text-align:center;font-size:13px;cursor:pointer}
+.service span{display:block;font-size:23px;margin-bottom:8px}
+.transaction{background:white;padding:17px;border-radius:12px;margin-bottom:10px;font-size:14px;cursor:pointer}
+.bottom-nav{display:flex;justify-content:space-around;background:white;padding:18px 5px;margin:auto -20px -25px;border-top:1px solid #eee;font-size:12px}
+.bottom-nav span{cursor:pointer}
+@media(max-width:360px){.actions{gap:7px}.transfer-options{gap:8px}.transfer-option{padding:14px 9px}}
 </style>
 </head>
 
@@ -313,201 +63,159 @@ button:disabled {
 <section id="login" class="screen">
   <div class="auth-box">
     <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
-
     <h1>Welcome Back</h1>
     <p class="subtitle">Sign in to your OFUMA BANK account.</p>
 
     <form onsubmit="loginUser(event)">
-      <label>Phone Number or Email Address</label>
-      <input id="loginIdentifier" type="text"
-        placeholder="Enter phone number or email"
-        autocomplete="username" required>
-
+      <label>Email Address</label>
+      <input id="loginIdentifier" type="email" placeholder="Enter your email address" autocomplete="username" required>
       <label>Password</label>
-      <input id="loginPassword" type="password"
-        placeholder="Enter your password"
-        autocomplete="current-password" required>
-
+      <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
       <button type="submit">Sign In</button>
     </form>
 
-    <p class="link" onclick="showScreen('register')">
-      Don't have an account? Register
-    </p>
+    <p class="link" onclick="showScreen('register')">Don't have an account? Register</p>
   </div>
 </section>
 
+<!-- SCREEN 1: EMAIL AND PHONE -->
 <section id="register" class="screen">
   <div class="auth-box">
     <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
-
     <h1>Create Account</h1>
-    <p class="subtitle">Enter your mobile number to begin.</p>
+    <p class="subtitle">Enter your email address and mobile number to begin.</p>
 
     <form onsubmit="requestOTP(event)">
-      <label>Mobile Number</label>
-      <input id="registerPhone" type="tel"
-        placeholder="e.g. 08012345678"
-        maxlength="14" autocomplete="tel" required>
+      <label>Email Address</label>
+      <input id="registerEmail" type="email" placeholder="Enter your email address" autocomplete="email" required>
+
+      <label>Phone Number</label>
+      <input id="registerPhone" type="tel" placeholder="e.g. 08012345678" maxlength="14" autocomplete="tel" required>
 
       <button type="submit">Continue</button>
     </form>
 
-    <p class="link" onclick="showScreen('login')">
-      Already have an account? Sign in
-    </p>
+    <p class="link" onclick="showScreen('login')">Already have an account? Sign in</p>
   </div>
 </section>
 
+<!-- SCREEN 2: EMAIL OTP -->
 <section id="otp" class="screen">
   <div class="auth-box">
-    <h1>Verify Mobile Number</h1>
-    <p class="subtitle">Enter the OTP sent to your number.</p>
+    <h1>Verify Your Email</h1>
+    <p class="subtitle">Enter the verification code sent to your email address.</p>
 
     <form onsubmit="verifyOTP(event)">
-      <label>One-Time Password</label>
-      <input id="otpCode" type="text"
-        placeholder="Enter OTP" maxlength="6"
-        inputmode="numeric" autocomplete="one-time-code" required>
-
-      <button type="submit">Continue</button>
+      <label>Email Verification Code</label>
+      <input id="otpCode" type="text" placeholder="Enter 6-digit OTP" maxlength="6" inputmode="numeric" autocomplete="one-time-code" required>
+      <button type="submit">Verify Email</button>
     </form>
 
     <p class="link" onclick="resendOTP()">Resend OTP</p>
   </div>
 </section>
 
+<!-- SCREEN 3: FULL NAME -->
+<section id="nameSetup" class="screen">
+  <div class="auth-box">
+    <h1>What's Your Full Name?</h1>
+    <p class="subtitle">Enter your full name to set up your OFUMA BANK profile.</p>
+
+    <form onsubmit="continueToPassword(event)">
+      <label>Full Name</label>
+      <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+      <button type="submit">Continue</button>
+    </form>
+  </div>
+</section>
+
+<!-- SCREEN 4: PASSWORD -->
 <section id="passwordSetup" class="screen">
   <div class="auth-box">
     <h1>Create Your Password</h1>
-    <p class="subtitle">Create a password for your account.</p>
+    <p class="subtitle">Create a password to sign in securely.</p>
 
     <form onsubmit="finishRegistration(event)">
       <label>Password</label>
-      <input id="newPassword" type="password"
-        minlength="8" autocomplete="new-password" required>
+      <input id="newPassword" type="password" minlength="8" autocomplete="new-password" required>
 
       <label>Confirm Password</label>
-      <input id="confirmPassword" type="password"
-        minlength="8" autocomplete="new-password" required>
+      <input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
 
       <button type="submit">Create Account</button>
     </form>
   </div>
 </section>
 
+<!-- CUSTOMER DASHBOARD -->
 <section id="dashboard" class="screen">
 
   <div class="dashboard-header">
     <img src="ofuma-logo.png" alt="OFUMA BANK">
-    <button class="profile-button" onclick="openVerification()">
-      👤 Profile
-    </button>
+    <button class="profile-button" onclick="openVerification()">👤 Profile</button>
   </div>
 
   <h2 id="customerGreeting">Hello, Customer 👋</h2>
   <p class="subtitle">Welcome to OFUMA BANK</p>
 
+  <div class="kyc-notice" id="kycNotice">
+    <strong>Complete your KYC verification</strong>
+    <p>Help us verify your identity. You can complete your profile verification whenever you're ready.</p>
+    <button onclick="openVerification()">Complete Verification</button>
+  </div>
+
   <div class="balance-card">
     <p class="balance-title">Available Balance</p>
     <div class="balance">₦0.00</div>
-    <p class="account-number">
-      ACCOUNT NUMBER:
-      <strong id="accountNumber">—</strong>
-    </p>
+    <p class="account-number">ACCOUNT NUMBER: <strong id="accountNumber">—</strong></p>
   </div>
 
   <p class="section-title">Quick Actions</p>
 
   <div class="actions">
-    <div class="action" onclick="openTransferOptions()">
-      <span>💸</span>Transfer
-    </div>
-
-    <div class="action" onclick="goTo('deposit.html')">
-      <span>➕</span>Add Money
-    </div>
-
-    <div class="action" onclick="goTo('withdraw.html')">
-      <span>🏧</span>Withdraw
-    </div>
-
-    <div class="action" onclick="demoAction('Cards')">
-      <span>💳</span>Cards
-    </div>
+    <div class="action" onclick="openTransferOptions()"><span>💸</span>Transfer</div>
+    <div class="action" onclick="goTo('deposit.html')"><span>➕</span>Add Money</div>
+    <div class="action" onclick="goTo('withdraw.html')"><span>🏧</span>Withdraw</div>
+    <div class="action" onclick="demoAction('Cards')"><span>💳</span>Cards</div>
   </div>
 
   <p class="section-title" id="transferOptions">Send Money</p>
 
   <div class="transfer-options">
-
-    <div class="transfer-option"
-      onclick="goTo('internal-transfer.html')">
+    <div class="transfer-option" onclick="goTo('internal-transfer.html')">
       <div class="transfer-icon">🏦</div>
       <strong>OFUMA Transfer</strong>
       <p>Send money instantly to another OFUMA BANK customer.</p>
       <span class="arrow">→</span>
     </div>
 
-    <div class="transfer-option"
-      onclick="goTo('transfer.html')">
+    <div class="transfer-option" onclick="goTo('transfer.html')">
       <div class="transfer-icon">💸</div>
       <strong>Other Banks</strong>
       <p>Transfer to OPay, PalmPay, Moniepoint and other banks.</p>
       <span class="arrow">→</span>
     </div>
-
   </div>
 
   <p class="section-title">Services</p>
 
   <div class="service-list">
-
-    <div class="service" onclick="demoAction('Airtime')">
-      <span>📱</span>Airtime
-    </div>
-
-    <div class="service" onclick="demoAction('Data')">
-      <span>🌐</span>Data
-    </div>
-
-    <div class="service" onclick="demoAction('Electricity')">
-      <span>💡</span>Electricity
-    </div>
-
-    <div class="service" onclick="demoAction('TV')">
-      <span>📺</span>TV
-    </div>
-
-    <div class="service" onclick="demoAction('Loans')">
-      <span>💰</span>Loans
-    </div>
-
-    <div class="service" onclick="demoAction('Savings')">
-      <span>🐖</span>Savings
-    </div>
-
-    <div class="service" onclick="openVerification()">
-      <span>🪪</span>Verification
-    </div>
-
-    <div class="service" onclick="demoAction('Live Chat')">
-      <span>💬</span>Live Chat
-    </div>
-
-    <div class="service" onclick="demoAction('More Services')">
-      <span>⋯</span>More
-    </div>
-
+    <div class="service" onclick="demoAction('Airtime')"><span>📱</span>Airtime</div>
+    <div class="service" onclick="demoAction('Data')"><span>🌐</span>Data</div>
+    <div class="service" onclick="demoAction('Electricity')"><span>💡</span>Electricity</div>
+    <div class="service" onclick="demoAction('TV')"><span>📺</span>TV</div>
+    <div class="service" onclick="demoAction('Loans')"><span>💰</span>Loans</div>
+    <div class="service" onclick="demoAction('Savings')"><span>🐖</span>Savings</div>
+    <div class="service" onclick="openVerification()"><span>🪪</span>Verification</div>
+    <div class="service" onclick="demoAction('Live Chat')"><span>💬</span>Live Chat</div>
+    <div class="service" onclick="demoAction('More Services')"><span>⋯</span>More</div>
   </div>
 
   <p class="section-title">Recent Transactions</p>
 
   <div class="transaction" onclick="goTo('history.html')">
     No transactions yet.
-    <p style="color:#0752c5;font-size:12px;margin-top:8px;">
-      View transaction history →
-    </p>
+    <p style="color:#0752c5;font-size:12px;margin-top:8px;">View transaction history →</p>
   </div>
 
   <div class="bottom-nav">
@@ -516,25 +224,18 @@ button:disabled {
     <span onclick="demoAction('Support')">💬 Support</span>
     <span onclick="logout()">🚪 Logout</span>
   </div>
-
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL =
-  'https://emrvfmjhowpvntvizurx.supabase.co';
-
-const SUPABASE_KEY =
-  'sb_publishable_0UeTkyklnHo96_dc3zq0_g_ZiR9Q0a4';
+const SUPABASE_URL = 'https://emrvfmjhowpvntvizurx.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_0UeTkyklnHo96_dc3zq0_g_ZiR9Q0a4';
 
 let supabaseClient = null;
 
 function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(screen => {
-    screen.classList.remove('active');
-  });
-
+  document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
   const screen = document.getElementById(id);
   if (screen) screen.classList.add('active');
 }
@@ -545,271 +246,243 @@ function goTo(page) {
 
 function normalizeNigerianPhone(phone) {
   let value = phone.replace(/[\s\-()]/g, '');
-
-  if (/^0[789]\d{9}$/.test(value)) {
-    return '+234' + value.substring(1);
-  }
-
-  if (/^234[789]\d{9}$/.test(value)) {
-    return '+' + value;
-  }
-
-  if (/^\+234[789]\d{9}$/.test(value)) {
-    return value;
-  }
-
+  if (/^0[789]\d{9}$/.test(value)) return '+234' + value.substring(1);
+  if (/^234[789]\d{9}$/.test(value)) return '+' + value;
+  if (/^\+234[789]\d{9}$/.test(value)) return value;
   return null;
 }
 
-function getLocalPhone(phone) {
-  if (!phone) return '';
-
-  const digits = phone.replace(/\D/g, '');
-
-  if (digits.startsWith('234') && digits.length === 13) {
-    return '0' + digits.substring(3);
-  }
-
-  if (digits.length === 11 && digits.startsWith('0')) {
-    return digits;
-  }
-
-  return '';
-}
-
-function loadDashboard(user) {
-  const metadata = user.user_metadata || {};
-  const name = metadata.full_name || metadata.name || 'Customer';
-
-  document.getElementById('customerGreeting').textContent =
-    'Hello, ' + name + ' 👋';
-
-  const phone = metadata.local_phone || getLocalPhone(user.phone);
-
-  document.getElementById('accountNumber').textContent =
-    phone.length === 11 ? phone.substring(1) : '—';
-
-  showScreen('dashboard');
+function getAccountNumber(phone) {
+  if (!phone) return '—';
+  let digits = phone.replace(/\D/g, '');
+  if (digits.startsWith('234') && digits.length === 13) digits = digits.substring(3);
+  if (digits.length === 11 && digits.startsWith('0')) digits = digits.substring(1);
+  return digits.length === 10 ? digits : '—';
 }
 
 function requireSupabase() {
   if (!supabaseClient) {
-    alert('The connection service did not load. Please refresh the page and try again.');
+    alert('Connection service did not load. Please refresh and try again.');
     return false;
   }
   return true;
 }
 
-function getFunctionError(error, data) {
-  if (data && data.error) return data.error;
-  if (error && error.message) return error.message;
-  return 'The server could not complete the request.';
+function getError(error, data) {
+  return data?.msg || data?.error_description || data?.error || error?.message || 'The server could not complete the request.';
 }
 
-/* SEND OTP DIRECTLY THROUGH MESSAGE CENTRAL EDGE FUNCTION */
+function clearPendingRegistration() {
+  sessionStorage.removeItem('ofuma_pending_email');
+  sessionStorage.removeItem('ofuma_pending_phone');
+  sessionStorage.removeItem('ofuma_pending_name');
+}
+
 async function requestOTP(event) {
   event.preventDefault();
-
   if (!requireSupabase()) return;
 
   const button = event.submitter;
+  const email = document.getElementById('registerEmail').value.trim().toLowerCase();
+  const phoneInput = document.getElementById('registerPhone').value.trim();
+  const phone = normalizeNigerianPhone(phoneInput);
+
+  if (!phone) {
+    alert('Enter a valid Nigerian mobile number.');
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Sending Email Code...';
 
   try {
-    const phoneInput =
-      document.getElementById('registerPhone').value.trim();
-
-    const phone = normalizeNigerianPhone(phoneInput);
-
-    if (!phone) {
-      alert('Enter a valid Nigerian mobile number.');
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = 'Sending OTP...';
-
-    const { data, error } =
-      await supabaseClient.functions.invoke(
-        'send-messagecentral-otp',
-        {
-          body: { phone: phone }
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: true,
+        data: {
+          phone: phone,
+          local_phone: phoneInput
         }
-      );
+      }
+    });
 
-    if (error || !data || data.success !== true || !data.verificationId) {
-      throw new Error(getFunctionError(error, data));
-    }
+    if (error) throw error;
 
-    sessionStorage.setItem('ofuma_pending_phone', phone);
-    sessionStorage.setItem(
-      'ofuma_verification_id',
-      String(data.verificationId)
-    );
+    sessionStorage.setItem('ofuma_pending_email', email);
+    sessionStorage.setItem('ofuma_pending_phone', phoneInput);
 
     document.getElementById('otpCode').value = '';
-
     showScreen('otp');
-
-    alert('OTP sent successfully. Please check your phone.');
+    alert('Verification code sent to your email. Please check your inbox.');
 
   } catch (error) {
-    console.error('Message Central OTP error:', error);
-    alert('OTP request failed: ' + error.message);
+    console.error('Email OTP error:', error);
+    alert('Could not send email verification code: ' + error.message);
   } finally {
     button.disabled = false;
     button.textContent = 'Continue';
   }
 }
 
-/* COLLECT OTP; SERVER WILL VERIFY IT DURING ACCOUNT CREATION */
 async function verifyOTP(event) {
   event.preventDefault();
+  if (!requireSupabase()) return;
 
   const button = event.submitter;
+  const email = sessionStorage.getItem('ofuma_pending_email');
+  const token = document.getElementById('otpCode').value.trim();
 
-  const phone = sessionStorage.getItem('ofuma_pending_phone');
-  const verificationId =
-    sessionStorage.getItem('ofuma_verification_id');
-
-  const code = document.getElementById('otpCode').value.trim();
-
-  if (!phone || !verificationId) {
-    alert('Your OTP session has expired. Please request a new OTP.');
+  if (!email) {
+    alert('Registration session expired. Please start again.');
     showScreen('register');
     return;
   }
 
-  if (!/^\d{6}$/.test(code)) {
-    alert('Enter the six-digit OTP.');
+  if (!/^\d{6}$/.test(token)) {
+    alert('Enter the six-digit code sent to your email.');
     return;
   }
 
-  sessionStorage.setItem('ofuma_pending_code', code);
-
   button.disabled = true;
-  button.textContent = 'Continuing...';
+  button.textContent = 'Verifying...';
 
-  showScreen('passwordSetup');
+  try {
+    const { error } = await supabaseClient.auth.verifyOtp({
+      email,
+      token,
+      type: 'email'
+    });
 
-  button.disabled = false;
-  button.textContent = 'Continue';
+    if (error) throw error;
+
+    document.getElementById('otpCode').value = '';
+    showScreen('nameSetup');
+
+  } catch (error) {
+    console.error('Email verification error:', error);
+    alert('Email verification failed: ' + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Verify Email';
+  }
 }
 
-/* RESEND OTP THROUGH MESSAGE CENTRAL */
 async function resendOTP() {
   if (!requireSupabase()) return;
 
+  const email = sessionStorage.getItem('ofuma_pending_email');
   const phone = sessionStorage.getItem('ofuma_pending_phone');
 
-  if (!phone) {
+  if (!email) {
     alert('Please start registration again.');
     showScreen('register');
     return;
   }
 
   try {
-    const { data, error } =
-      await supabaseClient.functions.invoke(
-        'send-messagecentral-otp',
-        {
-          body: { phone: phone }
-        }
-      );
+    const { error } = await supabaseClient.auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: true,
+        data: { phone: normalizeNigerianPhone(phone) }
+      }
+    });
 
-    if (error || !data || data.success !== true || !data.verificationId) {
-      throw new Error(getFunctionError(error, data));
-    }
-
-    sessionStorage.setItem(
-      'ofuma_verification_id',
-      String(data.verificationId)
-    );
+    if (error) throw error;
 
     document.getElementById('otpCode').value = '';
-    sessionStorage.removeItem('ofuma_pending_code');
-
-    alert('A new OTP has been sent. Please check your phone.');
+    alert('A new verification code has been sent to your email.');
 
   } catch (error) {
-    console.error('Resend OTP error:', error);
-    alert('Could not resend OTP: ' + error.message);
+    alert('Could not resend code: ' + error.message);
   }
 }
 
-/* VERIFY OTP AND CREATE CUSTOMER THROUGH SECURE EDGE FUNCTION */
-async function finishRegistration(event) {
+function continueToPassword(event) {
   event.preventDefault();
 
+  const name = document.getElementById('fullName').value.trim();
+
+  if (name.length < 2) {
+    alert('Please enter your full name.');
+    return;
+  }
+
+  sessionStorage.setItem('ofuma_pending_name', name);
+  showScreen('passwordSetup');
+}
+
+async function finishRegistration(event) {
+  event.preventDefault();
   if (!requireSupabase()) return;
 
   const button = event.submitter;
+  const email = sessionStorage.getItem('ofuma_pending_email');
+  const phoneInput = sessionStorage.getItem('ofuma_pending_phone');
+  const fullName = sessionStorage.getItem('ofuma_pending_name');
+
+  const password = document.getElementById('newPassword').value;
+  const confirm = document.getElementById('confirmPassword').value;
+
+  if (!email || !phoneInput || !fullName) {
+    alert('Registration details are missing. Please start again.');
+    showScreen('register');
+    return;
+  }
+
+  if (password.length < 8) {
+    alert('Password must contain at least 8 characters.');
+    return;
+  }
+
+  if (password !== confirm) {
+    alert('Passwords do not match.');
+    return;
+  }
+
+  const phone = normalizeNigerianPhone(phoneInput);
+  if (!phone) {
+    alert('The saved phone number is invalid. Please register again.');
+    showScreen('register');
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Creating Account...';
 
   try {
-    const phone = sessionStorage.getItem('ofuma_pending_phone');
-    const verificationId =
-      sessionStorage.getItem('ofuma_verification_id');
-    const code = sessionStorage.getItem('ofuma_pending_code');
-
-    const password =
-      document.getElementById('newPassword').value;
-
-    const confirm =
-      document.getElementById('confirmPassword').value;
-
-    if (!phone || !verificationId || !code) {
-      throw new Error('Registration details are missing. Please request a new OTP.');
-    }
-
-    if (password.length < 8) {
-      throw new Error('Password must contain at least 8 characters.');
-    }
-
-    if (password !== confirm) {
-      throw new Error('Passwords do not match.');
-    }
-
-    button.disabled = true;
-    button.textContent = 'Creating Account...';
-
-    const { data, error } =
-      await supabaseClient.functions.invoke(
-        'register-ofuma-customer',
-        {
-          body: {
-            phone: phone,
-            verificationId: verificationId,
-            code: code,
-            password: password
-          }
+    const { data: userData, error: updateError } =
+      await supabaseClient.auth.updateUser({
+        password,
+        data: {
+          full_name: fullName,
+          phone: phone,
+          local_phone: phoneInput
         }
-      );
-
-    if (error || !data || data.success !== true) {
-      throw new Error(getFunctionError(error, data));
-    }
-
-    /* SIGN IN AFTER THE SECURE REGISTRATION FUNCTION CREATES THE USER */
-    const { data: loginData, error: loginError } =
-      await supabaseClient.auth.signInWithPassword({
-        phone: phone,
-        password: password
       });
 
-    if (loginError) throw loginError;
+    if (updateError) throw updateError;
 
-    if (!loginData.user) {
-      throw new Error('Account was created, but automatic sign-in failed. Please sign in.');
-    }
+    const user = userData.user;
+    if (!user) throw new Error('Could not identify your verified account.');
 
-    sessionStorage.removeItem('ofuma_pending_phone');
-    sessionStorage.removeItem('ofuma_verification_id');
-    sessionStorage.removeItem('ofuma_pending_code');
+    const { error: profileError } = await supabaseClient
+      .from('profiles')
+      .insert({
+        id: user.id,
+        full_name: fullName,
+        email: email,
+        phone: phoneInput
+      });
 
-    document.getElementById('otpCode').value = '';
+    if (profileError) throw profileError;
+
     document.getElementById('newPassword').value = '';
     document.getElementById('confirmPassword').value = '';
 
-    loadDashboard(loginData.user);
+    clearPendingRegistration();
+    await loadDashboard(user);
 
     alert('Your OFUMA BANK account has been created successfully.');
 
@@ -822,65 +495,27 @@ async function finishRegistration(event) {
   }
 }
 
-/* CUSTOMER LOGIN */
 async function loginUser(event) {
   event.preventDefault();
-
   if (!requireSupabase()) return;
 
   const button = event.submitter;
+  const email = document.getElementById('loginIdentifier').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+
+  button.disabled = true;
+  button.textContent = 'Signing In...';
 
   try {
-    const identifier =
-      document.getElementById('loginIdentifier').value.trim();
-
-    const password =
-      document.getElementById('loginPassword').value;
-
-    let credentials;
-
-    if (identifier.includes('@')) {
-      credentials = {
-        email: identifier.toLowerCase(),
-        password: password
-      };
-    } else {
-      const phone = normalizeNigerianPhone(identifier);
-
-      if (!phone) {
-        alert('Enter a valid Nigerian phone number or email address.');
-        return;
-      }
-
-      credentials = {
-        phone: phone,
-        password: password
-      };
-    }
-
-    button.disabled = true;
-    button.textContent = 'Signing In...';
-
-    const { data, error } =
-      await supabaseClient.auth.signInWithPassword(credentials);
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
     if (error) throw error;
+    if (!data.user) throw new Error('Customer account was not found.');
 
-    if (!data.user) {
-      throw new Error('Customer account was not found.');
-    }
-
-    if (
-      identifier.includes('@') &&
-      !data.user.email_confirmed_at
-    ) {
-      await supabaseClient.auth.signOut();
-
-      alert('Please verify your email address before signing in with it.');
-      return;
-    }
-
-    loadDashboard(data.user);
+    await loadDashboard(data.user);
 
   } catch (error) {
     console.error('Login error:', error);
@@ -889,6 +524,34 @@ async function loginUser(event) {
     button.disabled = false;
     button.textContent = 'Sign In';
   }
+}
+
+async function loadDashboard(user) {
+  const metadata = user.user_metadata || {};
+  const name = metadata.full_name || 'Customer';
+
+  document.getElementById('customerGreeting').textContent = 'Hello, ' + name + ' 👋';
+
+  let accountNumber = '—';
+
+  const { data: profile, error } = await supabaseClient
+    .from('profiles')
+    .select('account_number, full_name')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Profile lookup error:', error);
+  }
+
+  if (profile?.account_number) {
+    accountNumber = profile.account_number;
+  } else {
+    accountNumber = getAccountNumber(metadata.local_phone || metadata.phone);
+  }
+
+  document.getElementById('accountNumber').textContent = accountNumber;
+  showScreen('dashboard');
 }
 
 function openVerification() {
@@ -911,15 +574,9 @@ async function logout() {
 
   try {
     const { error } = await supabaseClient.auth.signOut();
-
     if (error) throw error;
 
-    sessionStorage.removeItem('ofuma_pending_phone');
-    sessionStorage.removeItem('ofuma_verification_id');
-    sessionStorage.removeItem('ofuma_pending_code');
-
     document.getElementById('loginPassword').value = '';
-
     showScreen('login');
 
   } catch (error) {
@@ -931,43 +588,30 @@ async function logout() {
 async function initializeApp() {
   showScreen('splash');
 
-  if (!window.supabase || !window.supabase.createClient) {
-    console.error('Supabase library failed to load.');
-
-    setTimeout(() => {
-      showScreen('login');
-      alert('Connection library could not load. Check your internet connection and refresh.');
-    }, 2000);
-
+  if (!window.supabase?.createClient) {
+    showScreen('login');
+    alert('Supabase could not load. Check your internet connection and refresh.');
     return;
   }
 
   try {
-    supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const { data, error } =
-      await supabaseClient.auth.getSession();
-
+    const { data, error } = await supabaseClient.auth.getSession();
     if (error) throw error;
 
-    setTimeout(() => {
-      if (data.session && data.session.user) {
-        loadDashboard(data.session.user);
+    setTimeout(async () => {
+      if (data.session?.user) {
+        await loadDashboard(data.session.user);
       } else {
         showScreen('login');
       }
-    }, 2000);
+    }, 1200);
 
   } catch (error) {
-    console.error('Application startup error:', error);
-
-    setTimeout(() => {
-      showScreen('login');
-      alert('Unable to connect to OFUMA BANK. Please refresh and try again.');
-    }, 2000);
+    console.error('Startup error:', error);
+    showScreen('login');
+    alert('Unable to connect to OFUMA BANK. Please refresh and try again.');
   }
 }
 
