@@ -102,15 +102,22 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
 </section>
 
-<!-- FULL NAME -->
+<!-- CUSTOMER NAME DETAILS -->
 <section id="nameSetup" class="screen">
   <div class="auth-box">
-    <h1>What's Your Full Name?</h1>
-    <p class="subtitle">Enter your full name to set up your OFUMA BANK profile.</p>
+    <h1>Your Name Details</h1>
+    <p class="subtitle">Enter your names as they appear on your official identification.</p>
 
     <form onsubmit="continueToPassword(event)">
-      <label>Full Name</label>
-      <input id="fullName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+      <label>Surname</label>
+      <input id="surname" type="text" placeholder="Enter your surname" autocomplete="family-name" required>
+
+      <label>First Name</label>
+      <input id="firstName" type="text" placeholder="Enter your first name" autocomplete="given-name" required>
+
+      <label>Middle Name (Optional)</label>
+      <input id="middleName" type="text" placeholder="Enter your middle name">
+
       <button type="submit">Continue</button>
     </form>
   </div>
@@ -241,22 +248,6 @@ function normalizeNigerianPhone(phone) {
   return null;
 }
 
-function getAccountNumber(phone) {
-  if (!phone) return '—';
-
-  let digits = phone.replace(/\D/g, '');
-
-  if (digits.startsWith('234') && digits.length === 13) {
-    digits = digits.substring(3);
-  }
-
-  if (digits.length === 11 && digits.startsWith('0')) {
-    digits = digits.substring(1);
-  }
-
-  return digits.length === 10 ? digits : '—';
-}
-
 function requireSupabase() {
   if (!supabaseClient) {
     alert('Connection service did not load. Please refresh and try again.');
@@ -270,6 +261,9 @@ function clearPendingRegistration() {
   sessionStorage.removeItem('ofuma_pending_email');
   sessionStorage.removeItem('ofuma_pending_phone');
   sessionStorage.removeItem('ofuma_pending_name');
+  sessionStorage.removeItem('ofuma_pending_surname');
+  sessionStorage.removeItem('ofuma_pending_first_name');
+  sessionStorage.removeItem('ofuma_pending_middle_name');
 }
 
 /* STEP 1: SAVE EMAIL AND PHONE */
@@ -291,18 +285,27 @@ function continueToName(event) {
   showScreen('nameSetup');
 }
 
-/* STEP 2: SAVE FULL NAME */
+/* STEP 2: SAVE SEPARATE NAME FIELDS */
 function continueToPassword(event) {
   event.preventDefault();
 
-  const name = document.getElementById('fullName').value.trim();
+  const surname = document.getElementById('surname').value.trim();
+  const firstName = document.getElementById('firstName').value.trim();
+  const middleName = document.getElementById('middleName').value.trim();
 
-  if (name.length < 2) {
-    alert('Please enter your full name.');
+  if (!surname || !firstName) {
+    alert('Please enter your surname and first name.');
     return;
   }
 
-  sessionStorage.setItem('ofuma_pending_name', name);
+  const fullName = [firstName, middleName, surname]
+    .filter(Boolean)
+    .join(' ');
+
+  sessionStorage.setItem('ofuma_pending_name', fullName);
+  sessionStorage.setItem('ofuma_pending_surname', surname);
+  sessionStorage.setItem('ofuma_pending_first_name', firstName);
+  sessionStorage.setItem('ofuma_pending_middle_name', middleName);
 
   showScreen('passwordSetup');
 }
@@ -318,11 +321,14 @@ async function finishRegistration(event) {
   const email = sessionStorage.getItem('ofuma_pending_email');
   const phoneInput = sessionStorage.getItem('ofuma_pending_phone');
   const fullName = sessionStorage.getItem('ofuma_pending_name');
+  const surname = sessionStorage.getItem('ofuma_pending_surname');
+  const firstName = sessionStorage.getItem('ofuma_pending_first_name');
+  const middleName = sessionStorage.getItem('ofuma_pending_middle_name') || '';
 
   const password = document.getElementById('newPassword').value;
   const confirm = document.getElementById('confirmPassword').value;
 
-  if (!email || !phoneInput || !fullName) {
+  if (!email || !phoneInput || !fullName || !surname || !firstName) {
     alert('Registration details are missing. Please start again.');
     showScreen('register');
     return;
@@ -356,6 +362,9 @@ async function finishRegistration(event) {
       options: {
         data: {
           full_name: fullName,
+          surname: surname,
+          first_name: firstName,
+          middle_name: middleName,
           phone: phone,
           local_phone: phoneInput
         }
