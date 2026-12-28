@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFUMA BANK - Welcome</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f5f7fb;color:#17243a;
+  min-height:100vh
+}
+header{
+  height:65px;background:#fff;
+  display:flex;align-items:center;
+  justify-content:flex-end;padding:0 20px
+}
+.signin-top{
+  background:#fff;color:#1249a2;
+  border:1px solid #1249a2;
+  border-radius:9px;padding:10px 20px;
+  font-weight:bold
+}
+.hero{
+  background:linear-gradient(140deg,#103783,#075bd0);
+  min-height:245px;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  color:white;text-align:center;padding:25px
+}
+.logo-frame{
+  width:115px;height:115px;
+  border-radius:20px;
+  background:#0750b8;
+  display:grid;place-items:center;
+  overflow:hidden;margin-bottom:15px
+}
+.logo-frame img{
+  width:100%;height:100%;object-fit:contain;
+  padding:8px
+}
+.hero h1{font-size:25px;letter-spacing:1px}
+.hero p{font-size:13px;margin-top:9px;color:#e0eaff}
+.container{
+  width:100%;max-width:430px;
+  margin:-20px auto 30px;
+  padding:25px 22px;
+  background:white;border-radius:18px;
+  position:relative;
+  box-shadow:0 8px 30px #152b4b12
+}
+.tabs{
+  display:flex;background:#edf2fa;
+  padding:5px;border-radius:10px;margin-bottom:25px
+}
+.tabs button{
+  flex:1;padding:12px;border:0;
+  border-radius:8px;background:transparent;
+  color:#64748b;font-weight:bold
+}
+.tabs button.active{
+  background:#fff;color:#1250ad;
+  box-shadow:0 2px 7px #0000000c
+}
+h2{font-size:22px;margin-bottom:8px}
+.subtitle{font-size:13px;color:#7b8799;margin-bottom:23px}
+label{
+  display:block;font-size:13px;
+  font-weight:bold;margin:16px 0 8px
+}
+input{
+  width:100%;padding:14px;
+  border:1px solid #dce3ed;
+  border-radius:9px;font-size:15px;
+  outline:none;background:#fff
+}
+input:focus{border-color:#1554b5}
+.phone-input{display:flex;gap:8px}
+.phone-input span{
+  background:#edf2fa;padding:14px;
+  border-radius:9px;font-size:14px
+}
+.primary{
+  width:100%;padding:15px;
+  background:#1451b5;color:white;
+  border:0;border-radius:9px;
+  font-weight:bold;font-size:15px;
+  margin-top:23px
+}
+.primary:active{opacity:.85}
+.forgot{
+  text-align:right;margin-top:12px;
+  font-size:12px;color:#1451b5;
+  cursor:pointer
+}
+.terms{
+  font-size:11px;color:#8993a3;
+  text-align:center;line-height:1.6;
+  margin-top:20px
+}
+.screen{display:none}
+.screen.active{display:block}
+.footer{
+  text-align:center;font-size:11px;
+  color:#8993a3;padding:10px 20px 25px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <button class="signin-top" onclick="showScreen('login')">
+    Sign In
+  </button>
+</header>
+
+<section class="hero">
+  <div class="logo-frame">
+    <img src="ofuma-logo.png" alt="OFUMA BANK Logo">
+  </div>
+  <h1>OFUMA BANK</h1>
+  <p>Banking made simple, secure and convenient.</p>
+</section>
+
+<main class="container">
+
+  <div class="tabs">
+    <button id="registerTab" class="active"
+      onclick="showScreen('register')">Register</button>
+    <button id="loginTab"
+      onclick="showScreen('login')">Sign In</button>
+  </div>
+
+  <!-- REGISTRATION -->
+  <section id="register" class="screen active">
+    <h2>Create Your Account</h2>
+    <p class="subtitle">Join OFUMA BANK today.</p>
+
+    <form onsubmit="registerUser(event)">
+      <label>Full Name</label>
+      <input type="text" id="fullname"
+        placeholder="Enter your full name" required>
+
+      <label>Mobile Number</label>
+      <div class="phone-input">
+        <span>+234</span>
+        <input type="tel" id="phone"
+          placeholder="8012345678"
+          maxlength="10" pattern="[0-9]{10}" required>
+      </div>
+
+      <label>Email Address</label>
+      <input type="email" id="email"
+        placeholder="Enter your email">
+
+      <label>Create Password</label>
+      <input type="password" id="password"
+        placeholder="Create a password"
+        minlength="8" required>
+
+      <label>Confirm Password</label>
+      <input type="password" id="confirmPassword"
+        placeholder="Confirm your password" required>
+
+      <button class="primary" type="submit">
+        Create Account
+      </button>
+    </form>
+
+    <p class="terms">
+      By creating an account, you agree to OFUMA BANK's
+      Terms and Conditions and Privacy Policy.
+    </p>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login" class="screen">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to your OFUMA BANK account.</p>
+
+    <form onsubmit="loginUser(event)">
+      <label>Mobile Number</label>
+      <div class="phone-input">
+        <span>+234</span>
+        <input type="tel" id="loginPhone"
+          placeholder="8012345678"
+          maxlength="10" required>
+      </div>
+
+      <label>Password</label>
+      <input type="password" id="loginPassword"
+        placeholder="Enter your password" required>
+
+      <p class="forgot" onclick="showMessage('Password recovery will be connected to the backend.')">
+        Forgot Password?
+      </p>
+
+      <button class="primary" type="submit">Sign In</button>
+    </form>
+
+    <p class="terms">
+      Your account is protected by OFUMA BANK security.
+    </p>
+  </section>
+
+  <!-- OTP -->
+  <section id="otp" class="screen">
+    <h2>Verify Your Number</h2>
+    <p class="subtitle">
+      Enter the OTP sent to your registered mobile number.
+    </p>
+
+    <form onsubmit="verifyOTP(event)">
+      <label>Verification Code</label>
+      <input type="text" id="otpCode"
+        placeholder="Enter OTP" maxlength="6"
+        inputmode="numeric" required>
+
+      <button class="primary" type="submit">
+        Verify Account
+      </button>
+    </form>
+  </section>
+
+</main>
+
+<div class="footer">
+  © 2026 OFUMA BANK. All rights reserved.
+</div>
+
+<script>
+function showScreen(name){
+  document.querySelectorAll(".screen").forEach(screen=>{
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(name).classList.add("active");
+
+  document.getElementById("registerTab").classList.toggle(
+    "active",name==="register"
+  );
+  document.getElementById("loginTab").classList.toggle(
+    "active",name==="login"
+  );
+}
+
+function registerUser(event){
+  event.preventDefault();
+
+  const password=document.getElementById("password").value;
+  const confirm=document.getElementById("confirmPassword").value;
+
+  if(password!==confirm){
+    alert("Passwords do not match.");
+    return;
+  }
+
+  alert("Registration interface ready. OTP delivery must be connected to the secure backend.");
+  showScreen("otp");
+}
+
+function loginUser(event){
+  event.preventDefault();
+  alert("Login must be connected to the secure authentication backend.");
+}
+
+function verifyOTP(event){
+  event.preventDefault();
+  alert("OTP verification must be connected to your SMS authentication provider.");
+}
+
+function showMessage(message){
+  alert(message);
+}
+</script>
+
+</body>
+</html>
