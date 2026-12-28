@@ -44,7 +44,9 @@ body {
 .logo {
   width: 190px;
   max-width: 75%;
+  height: auto;
   object-fit: contain;
+  display: block;
   margin-bottom: 30px;
 }
 
@@ -82,6 +84,10 @@ input {
   background: white;
 }
 
+input:focus {
+  border-color: #0752c5;
+}
+
 button {
   width: 100%;
   padding: 16px;
@@ -103,16 +109,6 @@ button {
   margin-top: 22px;
 }
 
-.notice {
-  background: #fff7df;
-  color: #765500;
-  padding: 12px;
-  border-radius: 9px;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-top: 18px;
-}
-
 .small {
   font-size: 12px;
   color: #7b8497;
@@ -129,6 +125,7 @@ button {
 
 .dashboard-header img {
   width: 115px;
+  height: auto;
   object-fit: contain;
 }
 
@@ -241,26 +238,39 @@ button {
 
 <body>
 
+<!-- SPLASH SCREEN -->
 <section id="splash" class="screen blue center active">
   <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
   <p>Banking made simple.</p>
 </section>
 
+<!-- LOGIN SCREEN -->
 <section id="login" class="screen">
   <div class="auth-box">
     <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
+
     <h1>Welcome Back</h1>
     <p class="subtitle">Sign in to your OFUMA BANK account.</p>
 
     <form onsubmit="loginUser(event)">
       <label>Mobile Number</label>
-      <input id="loginPhone" type="tel"
+      <input
+        id="loginPhone"
+        type="tel"
         placeholder="Enter mobile number"
-        maxlength="11" required>
+        maxlength="11"
+        autocomplete="tel"
+        required
+      >
 
       <label>Password</label>
-      <input id="loginPassword" type="password"
-        placeholder="Enter your password" required>
+      <input
+        id="loginPassword"
+        type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        required
+      >
 
       <button type="submit">Sign In</button>
     </form>
@@ -271,25 +281,27 @@ button {
   </div>
 </section>
 
+<!-- REGISTRATION SCREEN -->
 <section id="register" class="screen">
   <div class="auth-box">
     <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
+
     <h1>Create Account</h1>
     <p class="subtitle">Enter your mobile number to begin.</p>
 
     <form onsubmit="requestOTP(event)">
       <label>Mobile Number</label>
-      <input id="registerPhone" type="tel"
+      <input
+        id="registerPhone"
+        type="tel"
         placeholder="e.g. 08012345678"
-        maxlength="11" required>
+        maxlength="11"
+        autocomplete="tel"
+        required
+      >
 
       <button type="submit">Continue</button>
     </form>
-
-    <div class="notice">
-      Email and identity verification will be completed
-      inside the app after registration.
-    </div>
 
     <p class="link" onclick="showScreen('login')">
       Already have an account? Sign in
@@ -297,6 +309,7 @@ button {
   </div>
 </section>
 
+<!-- OTP SCREEN -->
 <section id="otp" class="screen">
   <div class="auth-box">
     <h1>Verify Mobile Number</h1>
@@ -304,37 +317,59 @@ button {
 
     <form onsubmit="verifyOTP(event)">
       <label>One-Time Password</label>
-      <input id="otpCode" type="text"
-        placeholder="Enter OTP" maxlength="6" required>
+      <input
+        id="otpCode"
+        type="text"
+        placeholder="Enter OTP"
+        maxlength="6"
+        inputmode="numeric"
+        required
+      >
+
       <button type="submit">Verify Number</button>
     </form>
   </div>
 </section>
 
+<!-- PASSWORD SETUP SCREEN -->
 <section id="passwordSetup" class="screen">
   <div class="auth-box">
     <h1>Create Your Password</h1>
 
     <form onsubmit="finishRegistration(event)">
       <label>Password</label>
-      <input id="newPassword" type="password"
-        minlength="8" required>
+      <input
+        id="newPassword"
+        type="password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+      >
 
       <label>Confirm Password</label>
-      <input id="confirmPassword" type="password"
-        minlength="8" required>
+      <input
+        id="confirmPassword"
+        type="password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+      >
 
       <button type="submit">Create Account</button>
     </form>
   </div>
 </section>
 
+<!-- CUSTOMER DASHBOARD -->
 <section id="dashboard" class="screen">
 
   <div class="dashboard-header">
     <img src="ofuma-logo.png" alt="OFUMA BANK">
-    <button class="profile-button"
-      onclick="openVerification()">
+
+    <button
+      class="profile-button"
+      onclick="openVerification()"
+    >
       👤 Profile
     </button>
   </div>
@@ -344,9 +379,12 @@ button {
 
   <div class="balance-card">
     <p class="balance-title">Available Balance</p>
+
     <div class="balance">₦0.00</div>
+
     <p class="account-number">
-      ACCOUNT NUMBER: <strong id="accountNumber">—</strong>
+      ACCOUNT NUMBER:
+      <strong id="accountNumber">—</strong>
     </p>
   </div>
 
@@ -356,12 +394,15 @@ button {
     <div class="action" onclick="demoAction('Transfer')">
       <span>💸</span>Transfer
     </div>
+
     <div class="action" onclick="demoAction('Add Money')">
       <span>➕</span>Add Money
     </div>
+
     <div class="action" onclick="demoAction('Withdraw')">
       <span>🏧</span>Withdraw
     </div>
+
     <div class="action" onclick="demoAction('Cards')">
       <span>💳</span>Cards
     </div>
@@ -370,19 +411,48 @@ button {
   <p class="section-title">Services</p>
 
   <div class="service-list">
-    <div class="service" onclick="demoAction('Airtime')"><span>📱</span>Airtime</div>
-    <div class="service" onclick="demoAction('Data')"><span>🌐</span>Data</div>
-    <div class="service" onclick="demoAction('Electricity')"><span>💡</span>Electricity</div>
-    <div class="service" onclick="demoAction('TV')"><span>📺</span>TV</div>
-    <div class="service" onclick="demoAction('Loans')"><span>💰</span>Loans</div>
-    <div class="service" onclick="demoAction('Savings')"><span>🐖</span>Savings</div>
-    <div class="service" onclick="openVerification()"><span>🪪</span>Verification</div>
-    <div class="service" onclick="demoAction('Live Chat')"><span>💬</span>Live Chat</div>
-    <div class="service" onclick="demoAction('More Services')"><span>⋯</span>More</div>
+    <div class="service" onclick="demoAction('Airtime')">
+      <span>📱</span>Airtime
+    </div>
+
+    <div class="service" onclick="demoAction('Data')">
+      <span>🌐</span>Data
+    </div>
+
+    <div class="service" onclick="demoAction('Electricity')">
+      <span>💡</span>Electricity
+    </div>
+
+    <div class="service" onclick="demoAction('TV')">
+      <span>📺</span>TV
+    </div>
+
+    <div class="service" onclick="demoAction('Loans')">
+      <span>💰</span>Loans
+    </div>
+
+    <div class="service" onclick="demoAction('Savings')">
+      <span>🐖</span>Savings
+    </div>
+
+    <div class="service" onclick="openVerification()">
+      <span>🪪</span>Verification
+    </div>
+
+    <div class="service" onclick="demoAction('Live Chat')">
+      <span>💬</span>Live Chat
+    </div>
+
+    <div class="service" onclick="demoAction('More Services')">
+      <span>⋯</span>More
+    </div>
   </div>
 
   <p class="section-title">Recent Transactions</p>
-  <div class="transaction">No transactions yet.</div>
+
+  <div class="transaction">
+    No transactions yet.
+  </div>
 
   <div class="bottom-nav">
     <span onclick="showScreen('dashboard')">🏠 Home</span>
@@ -416,12 +486,18 @@ function requestOTP(event) {
     return;
   }
 
-  alert('OTP delivery is not connected yet. Connect an SMS provider and secure backend.');
+  alert(
+    'OTP delivery is not connected yet. ' +
+    'A secure SMS provider and backend are required.'
+  );
 }
 
 function verifyOTP(event) {
   event.preventDefault();
-  alert('OTP verification requires backend and SMS integration.');
+
+  alert(
+    'OTP verification requires backend and SMS integration.'
+  );
 }
 
 function finishRegistration(event) {
@@ -456,7 +532,10 @@ function openVerification() {
 }
 
 function demoAction(service) {
-  alert(service + ' will be available when banking services are connected.');
+  alert(
+    service +
+    ' will be available when banking services are connected.'
+  );
 }
 
 function logout() {
