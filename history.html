@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction History | OFUMA BANK</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #17213a;
+      padding-bottom: 85px;
+    }
+
+    header {
+      background: #073b91;
+      color: white;
+      padding: 22px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .back {
+      color: white;
+      text-decoration: none;
+      font-size: 25px;
+    }
+
+    header h2 {
+      font-size: 20px;
+    }
+
+    .container {
+      padding: 20px 16px;
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .summary {
+      background: linear-gradient(135deg, #073b91, #1264c8);
+      color: white;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .summary p {
+      opacity: .85;
+      font-size: 13px;
+    }
+
+    .summary h1 {
+      font-size: 27px;
+      margin: 10px 0;
+    }
+
+    .summary small {
+      opacity: .8;
+    }
+
+    .section-title {
+      font-size: 17px;
+      margin-bottom: 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 18px;
+      padding-bottom: 5px;
+    }
+
+    .filter {
+      border: 1px solid #dce2ed;
+      background: white;
+      color: #34415c;
+      padding: 10px 15px;
+      border-radius: 22px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      background: #073b91;
+      color: white;
+      border-color: #073b91;
+    }
+
+    .search {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #dce2ed;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      outline: none;
+      font-size: 14px;
+      background: white;
+    }
+
+    .date-heading {
+      color: #778198;
+      font-size: 13px;
+      margin: 20px 0 10px;
+    }
+
+    .transaction {
+      background: white;
+      padding: 15px 12px;
+      border-radius: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,.025);
+    }
+
+    .transaction-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      background: #edf3ff;
+      flex-shrink: 0;
+    }
+
+    .details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .details h4 {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .details p {
+      color: #8992a5;
+      font-size: 11px;
+    }
+
+    .amount {
+      text-align: right;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .credit {
+      color: #15965a;
+    }
+
+    .debit {
+      color: #26334e;
+    }
+
+    .status {
+      display: inline-block;
+      font-size: 10px;
+      margin-top: 6px;
+      padding: 4px 7px;
+      border-radius: 12px;
+    }
+
+    .successful {
+      background: #e6f8ee;
+      color: #15965a;
+    }
+
+    .pending {
+      background: #fff5dd;
+      color: #b77908;
+    }
+
+    .failed {
+      background: #ffe9e9;
+      color: #d33b3b;
+    }
+
+    .empty {
+      text-align: center;
+      color: #8992a5;
+      padding: 35px 10px;
+      display: none;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 5px;
+      border-top: 1px solid #e6eaf1;
+    }
+
+    .bottom-nav a {
+      text-decoration: none;
+      color: #8b94a7;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .bottom-nav a span {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .bottom-nav a.active {
+      color: #073b91;
+      font-weight: bold;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 400px;
+      padding: 24px;
+      border-radius: 18px;
+    }
+
+    .modal-content h3 {
+      color: #073b91;
+      margin-bottom: 18px;
+    }
+
+    .modal-content p {
+      margin: 13px 0;
+      font-size: 13px;
+      color: #566078;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-content button {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      background: #073b91;
+      color: white;
+      border-radius: 10px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html" class="back">‹</a>
+  <h2>Transaction History</h2>
+</header>
+
+<div class="container">
+
+  <div class="summary">
+    <p>TRANSACTION OVERVIEW</p>
+    <h1>₦0.00</h1>
+    <small>Your recent account activity</small>
+  </div>
+
+  <h3 class="section-title">Your Transactions</h3>
+
+  <input
+    type="search"
+    class="search"
+    id="searchInput"
+    placeholder="Search transactions..."
+    oninput="filterTransactions()"
+  >
+
+  <div class="filters">
+    <button class="filter active" onclick="setFilter('all', this)">All</button>
+    <button class="filter" onclick="setFilter('credit', this)">Money In</button>
+    <button class="filter" onclick="setFilter('debit', this)">Money Out</button>
+    <button class="filter" onclick="setFilter('pending', this)">Pending</button>
+    <button class="filter" onclick="setFilter('failed', this)">Failed</button>
+  </div>
+
+  <div id="transactionList">
+
+    <div class="date-heading">DEMO TRANSACTIONS</div>
+
+    <div class="transaction" data-type="credit" data-status="successful"
+      data-search="money received transfer john doe">
+      <div class="transaction-icon">↓</div>
+      <div class="details">
+        <h4>Money Received</h4>
+        <p>John Doe · 10:30 AM</p>
+        <span class="status successful">Successful</span>
+      </div>
+      <div class="amount credit">+₦25,000.00</div>
+    </div>
+
+    <div class="transaction" data-type="debit" data-status="successful"
+      data-search="airtime purchase mtn">
+      <div class="transaction-icon">📱</div>
+      <div class="details">
+        <h4>Airtime Purchase</h4>
+        <p>MTN · 9:15 AM</p>
+        <span class="status successful">Successful</span>
+      </div>
+      <div class="amount debit">-₦1,000.00</div>
+    </div>
+
+    <div class="transaction" data-type="debit" data-status="pending"
+      data-search="bank transfer pending">
+      <div class="transaction-icon">↗</div>
+      <div class="details">
+        <h4>Bank Transfer</h4>
+        <p>Bank Transfer · Yesterday</p>
+        <span class="status pending">Pending</span>
+      </div>
+      <div class="amount debit">-₦5,000.00</div>
+    </div>
+
+    <div class="transaction" data-type="debit" data-status="failed"
+      data-search="data purchase airtel">
+      <div class="transaction-icon">🌐</div>
+      <div class="details">
+        <h4>Data Purchase</h4>
+        <p>Airtel · Yesterday</p>
+        <span class="status failed">Failed</span>
+      </div>
+      <div class="amount debit">-₦2,000.00</div>
+    </div>
+
+    <div class="transaction" data-type="credit" data-status="successful"
+      data-search="deposit money added">
+      <div class="transaction-icon">＋</div>
+      <div class="details">
+        <h4>Money Added</h4>
+        <p>Deposit · 25 Dec 2026</p>
+        <span class="status successful">Successful</span>
+      </div>
+      <div class="amount credit">+₦50,000.00</div>
+    </div>
+
+  </div>
+
+  <div class="empty" id="emptyMessage">
+    No transactions found.
+  </div>
+
+</div>
+
+<div class="modal" id="transactionModal">
+  <div class="modal-content">
+    <h3>Transaction Details</h3>
+    <div id="modalDetails"></div>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span>⌂</span>Home</a>
+  <a href="history.html" class="active"><span>↔</span>History</a>
+  <a href="verification.html"><span>♙</span>Profile</a>
+</nav>
+
+<script>
+  let currentFilter = "all";
+
+  function setFilter(filter, button) {
+    currentFilter = filter;
+
+    document.querySelectorAll(".filter").forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+    filterTransactions();
+  }
+
+  function filterTransactions() {
+    const search = document.getElementById("searchInput")
+      .value.toLowerCase();
+
+    const transactions = document.querySelectorAll(".transaction");
+    let visible = 0;
+
+    transactions.forEach(transaction => {
+      const type = transaction.dataset.type;
+      const status = transaction.dataset.status;
+      const text = transaction.innerText.toLowerCase() +
+        " " + transaction.dataset.search;
+
+      const matchesFilter =
+        currentFilter === "all" ||
+        currentFilter === type ||
+        currentFilter === status;
+
+      const matchesSearch = text.includes(search);
+
+      if (matchesFilter && matchesSearch) {
+        transaction.style.display = "flex";
+        visible++;
+      } else {
+        transaction.style.display = "none";
+      }
+    });
+
+    document.getElementById("emptyMessage").style.display =
+      visible === 0 ? "block" : "none";
+  }
+
+  document.querySelectorAll(".transaction").forEach(transaction => {
+    transaction.addEventListener("click", () => {
+      const reference = "OFUMA-" +
+        Math.random().toString(36).substring(2, 10).toUpperCase();
+
+      document.getElementById("modalDetails").innerHTML = `
+        <p><strong>Transaction:</strong> ${transaction.querySelector("h4").innerText}</p>
+        <p><strong>Amount:</strong> ${transaction.querySelector(".amount").innerText}</p>
+        <p><strong>Description:</strong> ${transaction.querySelector(".details p").innerText}</p>
+        <p><strong>Status:</strong> ${transaction.dataset.status}</p>
+        <p><strong>Reference:</strong> ${reference}</p>
+      `;
+
+      document.getElementById("transactionModal").style.display = "flex";
+    });
+  });
+
+  function closeModal() {
+    document.getElementById("transactionModal").style.display = "none";
+  }
+
+  document.getElementById("transactionModal").addEventListener("click", event => {
+    if (event.target.id === "transactionModal") {
+      closeModal();
+    }
+  });
+</script>
+
+</body>
+</html>
