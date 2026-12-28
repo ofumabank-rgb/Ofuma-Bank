@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFUMA BANK - Account Verification</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  color: #17213a;
+}
+
+header {
+  background: #073b9b;
+  color: white;
+  padding: 22px 20px;
+}
+
+header img {
+  width: 135px;
+  max-height: 55px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+header h2 {
+  font-size: 22px;
+}
+
+header p {
+  font-size: 13px;
+  margin-top: 7px;
+  opacity: .85;
+}
+
+.container {
+  max-width: 520px;
+  margin: 25px auto;
+  padding: 0 18px 35px;
+}
+
+.back {
+  display: inline-block;
+  color: #0752c5;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.status-card,
+.form-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 15px #00000008;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-label {
+  color: #78839a;
+  font-size: 13px;
+}
+
+.pending {
+  background: #fff3d4;
+  color: #8a6100;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-card p {
+  font-size: 13px;
+  color: #78839a;
+  line-height: 1.5;
+  margin-top: 13px;
+}
+
+h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: #7b8497;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 16px 0 8px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce2ed;
+  border-radius: 9px;
+  background: white;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #0752c5;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.identity-box {
+  border: 1px dashed #a9b8d3;
+  background: #f8faff;
+  padding: 18px;
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.identity-box p {
+  font-size: 13px;
+  color: #69758b;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.identity-icon {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.notice {
+  background: #fff7df;
+  color: #765500;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: #0752c5;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+.secondary {
+  background: #eaf1ff;
+  color: #0752c5;
+}
+
+#statusMessage {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+.bottom-note {
+  text-align: center;
+  color: #8791a4;
+  font-size: 12px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="ofuma-logo.png" alt="OFUMA BANK">
+  <h2>Account Verification</h2>
+  <p>Complete your profile whenever you are ready.</p>
+</header>
+
+<main class="container">
+
+  <div class="back" onclick="goToDashboard()">
+    ← Back to Dashboard
+  </div>
+
+  <div class="status-card">
+    <div class="status-row">
+      <div>
+        <div class="status-label">Verification Status</div>
+        <strong>Not Yet Verified</strong>
+      </div>
+      <span class="pending">Pending</span>
+    </div>
+
+    <p>
+      Your OFUMA BANK dashboard is available even if you have
+      not completed verification. You can complete your profile
+      whenever you are ready.
+    </p>
+  </div>
+
+  <form id="verificationForm">
+
+    <div class="form-card">
+      <h3>Personal Information</h3>
+      <p class="description">
+        Provide your personal details for account verification.
+      </p>
+
+      <label>Full Name</label>
+      <input type="text" id="fullName"
+        placeholder="Enter your full name" required>
+
+      <label>Email Address</label>
+      <input type="email" id="email"
+        placeholder="Enter your email address" required>
+
+      <label>Date of Birth</label>
+      <input type="date" id="dob" required>
+
+      <label>Gender</label>
+      <select id="gender" required>
+        <option value="">Select gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Prefer not to say</option>
+      </select>
+
+      <label>Residential Address</label>
+      <textarea id="address"
+        placeholder="Enter your residential address"
+        required></textarea>
+
+      <label>State of Residence</label>
+      <select id="state" required>
+        <option value="">Select state</option>
+        <option>Abia</option>
+        <option>Adamawa</option>
+        <option>Akwa Ibom</option>
+        <option>Anambra</option>
+        <option>Bauchi</option>
+        <option>Bayelsa</option>
+        <option>Benue</option>
+        <option>Borno</option>
+        <option>Cross River</option>
+        <option>Delta</option>
+        <option>Ebonyi</option>
+        <option>Edo</option>
+        <option>Ekiti</option>
+        <option>Enugu</option>
+        <option>FCT Abuja</option>
+        <option>Gombe</option>
+        <option>Imo</option>
+        <option>Jigawa</option>
+        <option>Kaduna</option>
+        <option>Kano</option>
+        <option>Katsina</option>
+        <option>Kebbi</option>
+        <option>Kogi</option>
+        <option>Kwara</option>
+        <option>Lagos</option>
+        <option>Nasarawa</option>
+        <option>Niger</option>
+        <option>Ogun</option>
+        <option>Ondo</option>
+        <option>Osun</option>
+        <option>Oyo</option>
+        <option>Plateau</option>
+        <option>Rivers</option>
+        <option>Sokoto</option>
+        <option>Taraba</option>
+        <option>Yobe</option>
+        <option>Zamfara</option>
+      </select>
+    </div>
+
+    <div class="form-card">
+      <h3>Identity Verification</h3>
+      <p class="description">
+        Your BVN and NIN will be checked through an approved
+        identity verification provider.
+      </p>
+
+      <label>Bank Verification Number (BVN)</label>
+      <input type="password" id="bvn"
+        inputmode="numeric" maxlength="11"
+        placeholder="Enter your 11-digit BVN" required>
+
+      <label>National Identification Number (NIN)</label>
+      <input type="password" id="nin"
+        inputmode="numeric" maxlength="11"
+        placeholder="Enter your 11-digit NIN" required>
+
+      <div class="notice">
+        Do not enter real BVN or NIN details until secure backend
+        processing, encryption and approved identity verification
+        services have been connected.
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Face Verification</h3>
+      <p class="description">
+        Confirm your identity using our future secure face
+        verification service.
+      </p>
+
+      <div class="identity-box">
+        <div class="identity-icon">📸</div>
+        <strong>Face Verification</strong>
+        <p>
+          Face verification will be available once the approved
+          identity verification provider is connected.
+        </p>
+
+        <button type="button" class="secondary"
+          onclick="faceVerification()">
+          Start Face Verification
+        </button>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <label>
+        <input type="checkbox" id="consent"
+          style="width:auto; margin-right:8px;" required>
+        I confirm that the information provided is accurate.
+      </label>
+
+      <button type="submit">
+        Submit Verification
+      </button>
+
+      <div id="statusMessage"></div>
+    </div>
+
+  </form>
+
+  <p class="bottom-note">
+    OFUMA BANK — Your security matters to us.
+  </p>
+
+</main>
+
+<script>
+function goToDashboard() {
+  window.location.href = "index.html";
+}
+
+function faceVerification() {
+  alert(
+    "Face verification will be activated when the approved verification service is connected."
+  );
+}
+
+document.getElementById("verificationForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const bvn = document.getElementById("bvn").value;
+  const nin = document.getElementById("nin").value;
+
+  if (!/^\d{11}$/.test(bvn)) {
+    alert("BVN must contain exactly 11 digits.");
+    return;
+  }
+
+  if (!/^\d{11}$/.test(nin)) {
+    alert("NIN must contain exactly 11 digits.");
+    return;
+  }
+
+  document.getElementById("statusMessage").textContent =
+    "Verification submission is not connected yet. Secure backend integration is required.";
+});
+</script>
+
+</body>
+</html>
