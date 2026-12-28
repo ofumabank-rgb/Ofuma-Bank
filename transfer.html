@@ -1,1 +1,451 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFUMA BANK - Other Bank Transfer</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f3f5fa;
+  color: #17213a;
+}
+
+header {
+  background: #082b75;
+  color: white;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+header h2 {
+  font-size: 19px;
+}
+
+.container {
+  max-width: 520px;
+  margin: 25px auto;
+  padding: 18px;
+}
+
+.back {
+  border: none;
+  background: none;
+  color: #082b75;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 22px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.05);
+}
+
+h3 {
+  margin-bottom: 8px;
+  color: #082b75;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin: 16px 0 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d9deea;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+  background: white;
+}
+
+input:focus, select:focus {
+  border-color: #1254bd;
+}
+
+button.primary {
+  width: 100%;
+  padding: 16px;
+  background: #0b3b91;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 22px;
+  cursor: pointer;
+}
+
+button.primary:disabled {
+  opacity: .5;
+}
+
+.notice {
+  background: #fff7df;
+  border: 1px solid #f2df9e;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 12px;
+  color: #765500;
+  line-height: 1.5;
+  margin-top: 18px;
+}
+
+.hidden {
+  display: none;
+}
+
+.amount-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.amount-options button {
+  padding: 12px 5px;
+  background: #eef3ff;
+  border: 1px solid #d7e2fa;
+  border-radius: 8px;
+  color: #0b3b91;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.amount-options button.selected {
+  background: #0b3b91;
+  color: white;
+}
+
+.summary {
+  background: #f5f7fc;
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 18px;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.summary strong {
+  color: #082b75;
+}
+
+.total {
+  border-top: 1px solid #ddd;
+  padding-top: 14px;
+  font-weight: bold;
+  font-size: 15px !important;
+}
+
+.account-name {
+  background: #eaf7ef;
+  border: 1px solid #c5e8d1;
+  padding: 14px;
+  border-radius: 9px;
+  margin-top: 16px;
+  color: #17643a;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  color: #999;
+  font-size: 11px;
+  margin: 25px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="ofuma-logo.png" alt="OFUMA BANK Logo">
+  <h2>OFUMA BANK</h2>
+</header>
+
+<div class="container">
+
+<button class="back" onclick="history.back()">← Back</button>
+
+<!-- ACCOUNT DETAILS -->
+<section class="card" id="accountSection">
+  <h3>Other Banks Transfer</h3>
+  <p class="subtitle">
+    Send money from your OFUMA BANK account to accounts in other banks.
+  </p>
+
+  <label>Recipient Account Number</label>
+  <input
+    type="text"
+    id="accountNumber"
+    maxlength="10"
+    inputmode="numeric"
+    placeholder="Enter 10-digit account number"
+  >
+
+  <label>Select Recipient Bank</label>
+  <select id="bank">
+    <option value="">Choose bank</option>
+    <option>Access Bank</option>
+    <option>First Bank</option>
+    <option>GTBank</option>
+    <option>UBA</option>
+    <option>Zenith Bank</option>
+    <option>United Bank for Africa</option>
+    <option>OPay</option>
+    <option>PalmPay</option>
+    <option>Moniepoint</option>
+    <option>Fidelity Bank</option>
+    <option>FCMB</option>
+    <option>Stanbic IBTC</option>
+    <option>Union Bank</option>
+    <option>Wema Bank</option>
+    <option>Ecobank</option>
+    <option>Other</option>
+  </select>
+
+  <div class="account-name hidden" id="accountNameBox">
+    <strong>Account Name</strong>
+    <p id="accountName">Account lookup is not connected yet.</p>
+  </div>
+
+  <button class="primary" onclick="continueToAmount()">
+    Continue
+  </button>
+
+  <div class="notice">
+    Account verification is currently a demonstration. Live bank account
+    lookup and recipient-name confirmation require a secure banking
+    integration.
+  </div>
+</section>
+
+<!-- AMOUNT -->
+<section class="card hidden" id="amountSection">
+  <h3>Enter Amount</h3>
+  <p class="subtitle">Enter how much you want to transfer.</p>
+
+  <label>Transfer Amount (₦)</label>
+  <input
+    type="number"
+    id="amount"
+    min="1"
+    placeholder="Enter amount"
+    oninput="calculateFees()"
+  >
+
+  <div class="amount-options">
+    <button onclick="setAmount(1000)">₦1,000</button>
+    <button onclick="setAmount(2000)">₦2,000</button>
+    <button onclick="setAmount(5000)">₦5,000</button>
+    <button onclick="setAmount(10000)">₦10,000</button>
+    <button onclick="setAmount(20000)">₦20,000</button>
+    <button onclick="setAmount(50000)">₦50,000</button>
+  </div>
+
+  <div class="summary">
+    <div>
+      <span>Transfer amount</span>
+      <strong id="displayAmount">₦0.00</strong>
+    </div>
+    <div>
+      <span>External transfer charge</span>
+      <strong id="transferFee">₦0.00</strong>
+    </div>
+    <div>
+      <span>Additional charge (above ₦5,000)</span>
+      <strong id="extraFee">₦0.00</strong>
+    </div>
+    <div class="total">
+      <span>Total debit</span>
+      <strong id="totalAmount">₦0.00</strong>
+    </div>
+  </div>
+
+  <button class="primary" onclick="goToReview()">
+    Review Transfer
+  </button>
+</section>
+
+<!-- REVIEW -->
+<section class="card hidden" id="reviewSection">
+  <h3>Review Transfer</h3>
+  <p class="subtitle">Please check the details before proceeding.</p>
+
+  <div class="summary">
+    <div><span>Recipient</span><strong id="reviewName">Not verified</strong></div>
+    <div><span>Account number</span><strong id="reviewAccount"></strong></div>
+    <div><span>Bank</span><strong id="reviewBank"></strong></div>
+    <div><span>Amount</span><strong id="reviewAmount"></strong></div>
+    <div><span>Transfer charge</span><strong id="reviewFee"></strong></div>
+    <div><span>Additional charge</span><strong id="reviewExtra"></strong></div>
+    <div class="total"><span>Total debit</span><strong id="reviewTotal"></strong></div>
+  </div>
+
+  <div class="notice">
+    This is a demonstration only. No money will be transferred.
+    Real transfers require secure authentication and a licensed
+    banking/payment integration.
+  </div>
+
+  <button class="primary" onclick="confirmTransfer()">
+    Confirm Demonstration
+  </button>
+
+  <button class="primary" style="background:#e9edf6;color:#082b75"
+    onclick="showSection('amountSection')">
+    Edit Amount
+  </button>
+</section>
+
+<!-- DEMONSTRATION RESULT -->
+<section class="card hidden" id="resultSection">
+  <h3>Transfer Preview</h3>
+  <p class="subtitle">
+    Your transfer details have been reviewed. No money was moved.
+  </p>
+  <button class="primary" onclick="location.href='index.html'">
+    Return to Dashboard
+  </button>
+</section>
+
+<footer>
+  © 2026 OFUMA BANK. All rights reserved.
+</footer>
+
+</div>
+
+<script>
+let currentAmount = 0;
+
+// Demonstration value only.
+// A secure backend must count actual external transfers per customer
+// and enforce the daily fee rules.
+const dailyExternalTransfers = 0;
+
+const money = value =>
+  "₦" + Number(value).toLocaleString("en-NG", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+function showSection(id) {
+  ["accountSection", "amountSection", "reviewSection", "resultSection"]
+    .forEach(section => {
+      document.getElementById(section).classList.add("hidden");
+    });
+
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function continueToAmount() {
+  const account = document.getElementById("accountNumber").value.trim();
+  const bank = document.getElementById("bank").value;
+
+  if (!/^\d{10}$/.test(account)) {
+    alert("Please enter a valid 10-digit account number.");
+    return;
+  }
+
+  if (!bank) {
+    alert("Please select the recipient's bank.");
+    return;
+  }
+
+  document.getElementById("accountNameBox").classList.remove("hidden");
+  document.getElementById("accountName").textContent =
+    "Live account-name verification is not connected yet.";
+
+  showSection("amountSection");
+}
+
+function setAmount(value) {
+  document.getElementById("amount").value = value;
+  calculateFees();
+}
+
+function calculateFees() {
+  currentAmount = Number(document.getElementById("amount").value) || 0;
+
+  const transferCharge = dailyExternalTransfers >= 3 ? 10 : 0;
+  const additionalCharge = currentAmount > 5000 ? 70 : 0;
+  const total = currentAmount + transferCharge + additionalCharge;
+
+  document.getElementById("displayAmount").textContent = money(currentAmount);
+  document.getElementById("transferFee").textContent = money(transferCharge);
+  document.getElementById("extraFee").textContent = money(additionalCharge);
+  document.getElementById("totalAmount").textContent = money(total);
+}
+
+function goToReview() {
+  currentAmount = Number(document.getElementById("amount").value);
+
+  if (!currentAmount || currentAmount <= 0) {
+    alert("Please enter a valid transfer amount.");
+    return;
+  }
+
+  calculateFees();
+
+  const transferCharge = dailyExternalTransfers >= 3 ? 10 : 0;
+  const additionalCharge = currentAmount > 5000 ? 70 : 0;
+  const total = currentAmount + transferCharge + additionalCharge;
+
+  document.getElementById("reviewName").textContent =
+    "Awaiting live verification";
+  document.getElementById("reviewAccount").textContent =
+    document.getElementById("accountNumber").value;
+  document.getElementById("reviewBank").textContent =
+    document.getElementById("bank").value;
+  document.getElementById("reviewAmount").textContent = money(currentAmount);
+  document.getElementById("reviewFee").textContent = money(transferCharge);
+  document.getElementById("reviewExtra").textContent = money(additionalCharge);
+  document.getElementById("reviewTotal").textContent = money(total);
+
+  showSection("reviewSection");
+}
+
+function confirmTransfer() {
+  showSection("resultSection");
+}
+</script>
+
+</body>
+</html>
