@@ -60,6 +60,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <p>Banking made simple.</p>
 </section>
 
+<!-- LOGIN -->
 <section id="login" class="screen">
   <div class="auth-box">
     <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
@@ -69,8 +70,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <form onsubmit="loginUser(event)">
       <label>Email Address</label>
       <input id="loginIdentifier" type="email" placeholder="Enter your email address" autocomplete="username" required>
+
       <label>Password</label>
       <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+
       <button type="submit">Sign In</button>
     </form>
 
@@ -78,14 +81,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
 </section>
 
-<!-- SCREEN 1: EMAIL AND PHONE -->
+<!-- REGISTRATION: EMAIL AND PHONE -->
 <section id="register" class="screen">
   <div class="auth-box">
     <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
     <h1>Create Account</h1>
     <p class="subtitle">Enter your email address and mobile number to begin.</p>
 
-    <form onsubmit="requestOTP(event)">
+    <form onsubmit="continueToName(event)">
       <label>Email Address</label>
       <input id="registerEmail" type="email" placeholder="Enter your email address" autocomplete="email" required>
 
@@ -99,23 +102,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
 </section>
 
-<!-- SCREEN 2: EMAIL OTP -->
-<section id="otp" class="screen">
-  <div class="auth-box">
-    <h1>Verify Your Email</h1>
-    <p class="subtitle">Enter the verification code sent to your email address.</p>
-
-    <form onsubmit="verifyOTP(event)">
-      <label>Email Verification Code</label>
-      <input id="otpCode" type="text" placeholder="Enter 6-digit OTP" maxlength="6" inputmode="numeric" autocomplete="one-time-code" required>
-      <button type="submit">Verify Email</button>
-    </form>
-
-    <p class="link" onclick="resendOTP()">Resend OTP</p>
-  </div>
-</section>
-
-<!-- SCREEN 3: FULL NAME -->
+<!-- FULL NAME -->
 <section id="nameSetup" class="screen">
   <div class="auth-box">
     <h1>What's Your Full Name?</h1>
@@ -129,7 +116,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
 </section>
 
-<!-- SCREEN 4: PASSWORD -->
+<!-- PASSWORD -->
 <section id="passwordSetup" class="screen">
   <div class="auth-box">
     <h1>Create Your Password</h1>
@@ -246,17 +233,27 @@ function goTo(page) {
 
 function normalizeNigerianPhone(phone) {
   let value = phone.replace(/[\s\-()]/g, '');
+
   if (/^0[789]\d{9}$/.test(value)) return '+234' + value.substring(1);
   if (/^234[789]\d{9}$/.test(value)) return '+' + value;
   if (/^\+234[789]\d{9}$/.test(value)) return value;
+
   return null;
 }
 
 function getAccountNumber(phone) {
   if (!phone) return '—';
+
   let digits = phone.replace(/\D/g, '');
-  if (digits.startsWith('234') && digits.length === 13) digits = digits.substring(3);
-  if (digits.length === 11 && digits.startsWith('0')) digits = digits.substring(1);
+
+  if (digits.startsWith('234') && digits.length === 13) {
+    digits = digits.substring(3);
+  }
+
+  if (digits.length === 11 && digits.startsWith('0')) {
+    digits = digits.substring(1);
+  }
+
   return digits.length === 10 ? digits : '—';
 }
 
@@ -265,11 +262,8 @@ function requireSupabase() {
     alert('Connection service did not load. Please refresh and try again.');
     return false;
   }
-  return true;
-}
 
-function getError(error, data) {
-  return data?.msg || data?.error_description || data?.error || error?.message || 'The server could not complete the request.';
+  return true;
 }
 
 function clearPendingRegistration() {
@@ -278,11 +272,10 @@ function clearPendingRegistration() {
   sessionStorage.removeItem('ofuma_pending_name');
 }
 
-async function requestOTP(event) {
+/* STEP 1: SAVE EMAIL AND PHONE */
+function continueToName(event) {
   event.preventDefault();
-  if (!requireSupabase()) return;
 
-  const button = event.submitter;
   const email = document.getElementById('registerEmail').value.trim().toLowerCase();
   const phoneInput = document.getElementById('registerPhone').value.trim();
   const phone = normalizeNigerianPhone(phoneInput);
@@ -292,113 +285,13 @@ async function requestOTP(event) {
     return;
   }
 
-  button.disabled = true;
-  button.textContent = 'Sending Email Code...';
+  sessionStorage.setItem('ofuma_pending_email', email);
+  sessionStorage.setItem('ofuma_pending_phone', phoneInput);
 
-  try {
-    const { error } = await supabaseClient.auth.signInWithOtp({
-      email,
-      options: {
-        shouldCreateUser: true,
-        data: {
-          phone: phone,
-          local_phone: phoneInput
-        }
-      }
-    });
-
-    if (error) throw error;
-
-    sessionStorage.setItem('ofuma_pending_email', email);
-    sessionStorage.setItem('ofuma_pending_phone', phoneInput);
-
-    document.getElementById('otpCode').value = '';
-    showScreen('otp');
-    alert('Verification code sent to your email. Please check your inbox.');
-
-  } catch (error) {
-    console.error('Email OTP error:', error);
-    alert('Could not send email verification code: ' + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Continue';
-  }
+  showScreen('nameSetup');
 }
 
-async function verifyOTP(event) {
-  event.preventDefault();
-  if (!requireSupabase()) return;
-
-  const button = event.submitter;
-  const email = sessionStorage.getItem('ofuma_pending_email');
-  const token = document.getElementById('otpCode').value.trim();
-
-  if (!email) {
-    alert('Registration session expired. Please start again.');
-    showScreen('register');
-    return;
-  }
-
-  if (!/^\d{6}$/.test(token)) {
-    alert('Enter the six-digit code sent to your email.');
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = 'Verifying...';
-
-  try {
-    const { error } = await supabaseClient.auth.verifyOtp({
-      email,
-      token,
-      type: 'email'
-    });
-
-    if (error) throw error;
-
-    document.getElementById('otpCode').value = '';
-    showScreen('nameSetup');
-
-  } catch (error) {
-    console.error('Email verification error:', error);
-    alert('Email verification failed: ' + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = 'Verify Email';
-  }
-}
-
-async function resendOTP() {
-  if (!requireSupabase()) return;
-
-  const email = sessionStorage.getItem('ofuma_pending_email');
-  const phone = sessionStorage.getItem('ofuma_pending_phone');
-
-  if (!email) {
-    alert('Please start registration again.');
-    showScreen('register');
-    return;
-  }
-
-  try {
-    const { error } = await supabaseClient.auth.signInWithOtp({
-      email,
-      options: {
-        shouldCreateUser: true,
-        data: { phone: normalizeNigerianPhone(phone) }
-      }
-    });
-
-    if (error) throw error;
-
-    document.getElementById('otpCode').value = '';
-    alert('A new verification code has been sent to your email.');
-
-  } catch (error) {
-    alert('Could not resend code: ' + error.message);
-  }
-}
-
+/* STEP 2: SAVE FULL NAME */
 function continueToPassword(event) {
   event.preventDefault();
 
@@ -410,14 +303,18 @@ function continueToPassword(event) {
   }
 
   sessionStorage.setItem('ofuma_pending_name', name);
+
   showScreen('passwordSetup');
 }
 
+/* STEP 3: CREATE ACCOUNT WITHOUT OTP */
 async function finishRegistration(event) {
   event.preventDefault();
+
   if (!requireSupabase()) return;
 
   const button = event.submitter;
+
   const email = sessionStorage.getItem('ofuma_pending_email');
   const phoneInput = sessionStorage.getItem('ofuma_pending_phone');
   const fullName = sessionStorage.getItem('ofuma_pending_name');
@@ -442,6 +339,7 @@ async function finishRegistration(event) {
   }
 
   const phone = normalizeNigerianPhone(phoneInput);
+
   if (!phone) {
     alert('The saved phone number is invalid. Please register again.');
     showScreen('register');
@@ -452,28 +350,41 @@ async function finishRegistration(event) {
   button.textContent = 'Creating Account...';
 
   try {
-    const { data: userData, error: updateError } =
-      await supabaseClient.auth.updateUser({
-        password,
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
         data: {
           full_name: fullName,
           phone: phone,
           local_phone: phoneInput
         }
-      });
+      }
+    });
 
-    if (updateError) throw updateError;
+    if (error) throw error;
 
-    const user = userData.user;
-    if (!user) throw new Error('Could not identify your verified account.');
+    if (!data.user) {
+      throw new Error('Supabase did not return a customer account.');
+    }
+
+    if (!data.session) {
+      throw new Error(
+        'Account was created, but no login session was returned. Check that Confirm email is disabled in Supabase Authentication settings.'
+      );
+    }
+
+    const user = data.user;
 
     const { error: profileError } = await supabaseClient
       .from('profiles')
-      .insert({
+      .upsert({
         id: user.id,
         full_name: fullName,
         email: email,
         phone: phoneInput
+      }, {
+        onConflict: 'id'
       });
 
     if (profileError) throw profileError;
@@ -482,6 +393,7 @@ async function finishRegistration(event) {
     document.getElementById('confirmPassword').value = '';
 
     clearPendingRegistration();
+
     await loadDashboard(user);
 
     alert('Your OFUMA BANK account has been created successfully.');
@@ -495,11 +407,14 @@ async function finishRegistration(event) {
   }
 }
 
+/* LOGIN */
 async function loginUser(event) {
   event.preventDefault();
+
   if (!requireSupabase()) return;
 
   const button = event.submitter;
+
   const email = document.getElementById('loginIdentifier').value.trim().toLowerCase();
   const password = document.getElementById('loginPassword').value;
 
@@ -513,7 +428,10 @@ async function loginUser(event) {
     });
 
     if (error) throw error;
-    if (!data.user) throw new Error('Customer account was not found.');
+
+    if (!data.user) {
+      throw new Error('Customer account was not found.');
+    }
 
     await loadDashboard(data.user);
 
@@ -526,6 +444,7 @@ async function loginUser(event) {
   }
 }
 
+/* LOAD CUSTOMER DASHBOARD */
 async function loadDashboard(user) {
   const metadata = user.user_metadata || {};
   const name = metadata.full_name || 'Customer';
@@ -546,11 +465,10 @@ async function loadDashboard(user) {
 
   if (profile?.account_number) {
     accountNumber = profile.account_number;
-  } else {
-    accountNumber = getAccountNumber(metadata.local_phone || metadata.phone);
   }
 
   document.getElementById('accountNumber').textContent = accountNumber;
+
   showScreen('dashboard');
 }
 
@@ -569,14 +487,17 @@ function demoAction(service) {
   alert(service + ' will be available when the required services are connected.');
 }
 
+/* LOGOUT */
 async function logout() {
   if (!requireSupabase()) return;
 
   try {
     const { error } = await supabaseClient.auth.signOut();
+
     if (error) throw error;
 
     document.getElementById('loginPassword').value = '';
+
     showScreen('login');
 
   } catch (error) {
@@ -585,6 +506,7 @@ async function logout() {
   }
 }
 
+/* START APPLICATION */
 async function initializeApp() {
   showScreen('splash');
 
@@ -595,9 +517,13 @@ async function initializeApp() {
   }
 
   try {
-    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
     const { data, error } = await supabaseClient.auth.getSession();
+
     if (error) throw error;
 
     setTimeout(async () => {
