@@ -4,370 +4,486 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OFUMA BANK | Dashboard</title>
+<title>OFUMA BANK</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f5f7fb;
-  color:#172033;
-  padding-bottom:85px
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
-button{font:inherit;cursor:pointer;border:0}
-.topbar{
-  background:#fff;padding:17px 18px;
-  display:flex;align-items:center;justify-content:space-between;
-  position:sticky;top:0;z-index:10;
-  box-shadow:0 2px 10px #10234b0b
+
+body {
+  background: #f4f6fb;
+  color: #17213a;
 }
-.brand{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;color:#123c91}
-.brand img{width:38px;height:38px;object-fit:contain}
-.header-actions{display:flex;gap:19px;font-size:22px}
-.header-actions button{background:none;color:#18345e}
-.container{max-width:650px;margin:auto;padding:18px}
-.welcome{display:flex;justify-content:space-between;align-items:center;margin:8px 0 18px}
-.welcome h2{font-size:20px;margin-bottom:5px}
-.muted{color:#7b879b;font-size:13px}
-.profile{
-  width:43px;height:43px;border-radius:50%;
-  background:#e7efff;color:#16469d;
-  display:grid;place-items:center;font-weight:bold;font-size:19px
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 25px 20px;
 }
-.wallet{
-  background:linear-gradient(135deg,#103b91,#0757c9);
-  color:white;border-radius:19px;padding:21px;
-  min-height:205px;position:relative;overflow:hidden;
-  box-shadow:0 9px 22px #174da52b
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
 }
-.wallet:after{
-  content:"";position:absolute;width:190px;height:190px;
-  border:1px solid #ffffff20;border-radius:50%;
-  right:-65px;top:-80px
+
+.blue {
+  background: #073b9b;
+  color: white;
 }
-.wallet:before{
-  content:"";position:absolute;width:160px;height:160px;
-  border:1px solid #ffffff20;border-radius:50%;
-  right:-35px;top:-50px
+
+.center {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
-.wallet-top,.wallet-bottom{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
-.wallet-label{font-size:13px;color:#dce8ff}
-.eye{background:transparent;color:white;font-size:18px}
-.balance{font-size:31px;font-weight:800;margin:12px 0 21px;position:relative;z-index:1}
-.chip{
-  width:43px;height:34px;border-radius:7px;
-  background:linear-gradient(135deg,#f9e6a1,#c99b36);
-  border:1px solid #f9e8b3;position:relative;overflow:hidden
+
+.logo {
+  width: 190px;
+  max-width: 75%;
+  object-fit: contain;
+  margin-bottom: 30px;
 }
-.chip:before,.chip:after{
-  content:"";position:absolute;background:#c69b40
+
+.auth-box {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
 }
-.chip:before{width:1px;height:100%;left:50%}
-.chip:after{height:1px;width:100%;top:50%}
-.wallet-bottom small{font-size:10px;color:#dce8ff;letter-spacing:1px}
-.wallet-bottom strong{display:block;font-size:14px;margin-top:5px}
-.section{margin-top:25px}
-.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.section-heading h3{font-size:17px}
-.section-heading button{background:none;color:#1454b8;font-size:13px;font-weight:bold}
-.quick-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:17px 8px;background:#fff;padding:18px 10px;border-radius:15px
+
+h1 {
+  font-size: 27px;
+  margin-bottom: 10px;
 }
-.quick-item{text-align:center;background:none;color:#25334b}
-.quick-icon{
-  width:49px;height:49px;margin:0 auto 8px;border-radius:16px;
-  background:#edf3ff;color:#1451ae;
-  display:grid;place-items:center;font-size:23px
+
+.subtitle {
+  color: #78839a;
+  line-height: 1.5;
+  margin-bottom: 28px;
 }
-.quick-item span{font-size:11px}
-.promo{
-  margin-top:22px;border-radius:15px;padding:18px;
-  background:linear-gradient(110deg,#e4efff,#f4f8ff);
-  display:flex;justify-content:space-between;align-items:center;
-  color:#123d8b;overflow:hidden
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 17px 0 8px;
 }
-.promo h3{font-size:16px;margin-bottom:6px}
-.promo p{font-size:12px;color:#526783}
-.promo-icon{font-size:42px}
-.services-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:20px 8px;background:#fff;padding:19px 10px;border-radius:15px
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #dce2ed;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+  background: white;
 }
-.service{text-align:center;background:none;color:#26344d}
-.service .quick-icon{margin-bottom:8px}
-.service span{font-size:11px}
-.transaction{
-  display:flex;align-items:center;justify-content:space-between;
-  background:#fff;padding:14px 12px;border-bottom:1px solid #f0f2f6
+
+input:focus {
+  border-color: #0752c5;
 }
-.transaction:first-child{border-radius:14px 14px 0 0}
-.transaction:last-child{border-radius:0 0 14px 14px;border:0}
-.tx-left{display:flex;align-items:center;gap:11px}
-.tx-icon{
-  width:39px;height:39px;border-radius:50%;
-  display:grid;place-items:center;background:#edf3ff;color:#1550a9
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #0752c5;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 22px;
+  cursor: pointer;
 }
-.tx-name{font-size:13px;font-weight:bold}
-.tx-date{font-size:11px;color:#8a95a7;margin-top:4px}
-.tx-amount{text-align:right;font-size:13px;font-weight:bold}
-.credit{color:#14945b}
-.debit{color:#25334b}
-.bottom-nav{
-  position:fixed;bottom:0;left:0;right:0;background:#fff;
-  display:flex;justify-content:space-around;padding:12px 5px 15px;
-  box-shadow:0 -3px 15px #10234b0c;z-index:20
+
+button:disabled {
+  opacity: .5;
 }
-.nav-item{
-  background:none;color:#8490a4;font-size:10px;
-  display:flex;flex-direction:column;align-items:center;gap:5px
+
+.link {
+  color: #0752c5;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 22px;
 }
-.nav-item b{font-size:21px;font-weight:normal}
-.nav-item.active{color:#1451ae;font-weight:bold}
-.toast{
-  position:fixed;bottom:90px;left:50%;transform:translateX(-50%);
-  background:#172d50;color:white;padding:12px 18px;
-  border-radius:10px;font-size:13px;display:none;z-index:30;
-  width:max-content;max-width:90%
+
+.notice {
+  background: #fff7df;
+  color: #765500;
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 18px;
 }
-@media(min-width:700px){
-  .container{padding-top:25px}
+
+.small {
+  font-size: 12px;
+  color: #7b8497;
+  text-align: center;
+  margin-top: 20px;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+  color: #c0392b;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.dashboard-header img {
+  width: 115px;
+  object-fit: contain;
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #0646b5, #062b78);
+  color: white;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+.balance-title {
+  font-size: 14px;
+  opacity: .85;
+}
+
+.balance {
+  font-size: 30px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.account-number {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 20px 0 15px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.action {
+  background: white;
+  border-radius: 12px;
+  padding: 17px 5px;
+  text-align: center;
+  font-size: 12px;
+  box-shadow: 0 2px 10px #00000008;
+}
+
+.action span {
+  display: block;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.service {
+  background: white;
+  padding: 17px 8px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.service span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.transaction {
+  background: white;
+  padding: 17px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-around;
+  background: white;
+  padding: 18px 5px;
+  margin: auto -20px -25px;
+  border-top: 1px solid #eee;
+  font-size: 12px;
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
-  <div class="brand">
-    <img src="ofuma-logo.png" alt="OFUMA BANK logo"
-         onerror="this.style.display='none'">
-    <span>OFUMA BANK</span>
+<!-- SPLASH SCREEN -->
+<section id="splash" class="screen blue center active">
+  <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
+  <p>Banking made simple.</p>
+</section>
+
+<!-- LOGIN SCREEN -->
+<section id="login" class="screen">
+  <div class="auth-box">
+    <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Sign in to your OFUMA BANK account.</p>
+
+    <form onsubmit="loginUser(event)">
+      <label>Mobile Number</label>
+      <input id="loginPhone" type="tel" placeholder="Enter mobile number"
+        maxlength="11" required>
+
+      <label>Password</label>
+      <input id="loginPassword" type="password"
+        placeholder="Enter your password" required>
+
+      <button type="submit">Sign In</button>
+    </form>
+
+    <p class="link" onclick="showScreen('register')">
+      Don't have an account? Register
+    </p>
+
+    <p class="small">Secure access to your OFUMA BANK account.</p>
   </div>
-  <div class="header-actions">
-    <button onclick="showMessage('Notifications will appear here.')">♧</button>
-    <button onclick="showHistory()">◷</button>
+</section>
+
+<!-- REGISTRATION SCREEN -->
+<section id="register" class="screen">
+  <div class="auth-box">
+    <img src="ofuma-logo.png" class="logo" alt="OFUMA BANK">
+    <h1>Create Account</h1>
+    <p class="subtitle">
+      Enter your mobile number to begin registration.
+    </p>
+
+    <form onsubmit="requestOTP(event)">
+      <label>Mobile Number</label>
+      <input id="registerPhone" type="tel"
+        placeholder="e.g. 08012345678"
+        maxlength="11" required>
+
+      <button type="submit">Continue</button>
+    </form>
+
+    <div class="notice">
+      Your mobile number will be used to verify and secure your account.
+      Email and identity verification will be completed inside the app later.
+    </div>
+
+    <p class="link" onclick="showScreen('login')">
+      Already have an account? Sign in
+    </p>
   </div>
-</header>
+</section>
 
-<main class="container">
+<!-- OTP SCREEN -->
+<section id="otp" class="screen">
+  <div class="auth-box">
+    <h1>Verify Mobile Number</h1>
+    <p class="subtitle">
+      Enter the OTP sent to your mobile number.
+    </p>
 
-  <div class="welcome">
-    <div>
-      <p class="muted">Welcome back,</p>
-      <h2 id="customerName">Customer 👋</h2>
-      <p class="muted">Your money, your control.</p>
+    <form onsubmit="verifyOTP(event)">
+      <label>One-Time Password</label>
+      <input id="otpCode" type="text"
+        placeholder="Enter OTP" maxlength="6" required>
+
+      <button type="submit">Verify Number</button>
+    </form>
+
+    <p class="link" onclick="showScreen('register')">
+      Change mobile number
+    </p>
+
+    <div class="notice">
+      OTP delivery and verification will work after the secure backend
+      and SMS provider are connected.
     </div>
-    <div class="profile" id="profileInitial">C</div>
+  </div>
+</section>
+
+<!-- SET PASSWORD SCREEN -->
+<section id="passwordSetup" class="screen">
+  <div class="auth-box">
+    <h1>Create Your Password</h1>
+    <p class="subtitle">
+      Set a password to use when signing in.
+    </p>
+
+    <form onsubmit="finishRegistration(event)">
+      <label>Password</label>
+      <input id="newPassword" type="password"
+        placeholder="Create password" minlength="8" required>
+
+      <label>Confirm Password</label>
+      <input id="confirmPassword" type="password"
+        placeholder="Confirm password" minlength="8" required>
+
+      <button type="submit">Create Account</button>
+    </form>
+  </div>
+</section>
+
+<!-- CUSTOMER DASHBOARD -->
+<section id="dashboard" class="screen">
+  <div class="dashboard-header">
+    <img src="ofuma-logo.png" alt="OFUMA BANK">
+    <span>👤 Profile</span>
   </div>
 
-  <section class="wallet">
-    <div class="wallet-top">
-      <span class="wallet-label">Available Balance</span>
-      <button class="eye" onclick="toggleBalance()" id="eyeButton">◉</button>
+  <h2>Hello, Customer 👋</h2>
+  <p class="subtitle">Welcome to OFUMA BANK</p>
+
+  <div class="balance-card">
+    <p class="balance-title">Available Balance</p>
+    <div class="balance" id="balance">₦0.00</div>
+    <p class="account-number">
+      ACCOUNT NUMBER: <strong id="accountNumber">—</strong>
+    </p>
+  </div>
+
+  <p class="section-title">Quick Actions</p>
+  <div class="actions">
+    <div class="action" onclick="demoAction('Transfer')">
+      <span>💸</span>Transfer
     </div>
-
-    <div class="balance" id="balance">₦250,000.00</div>
-
-    <div class="wallet-bottom">
-      <div class="chip"></div>
-      <div style="text-align:right">
-        <small>ACCOUNT NUMBER</small>
-        <strong id="accountNumber">8012345678</strong>
-      </div>
+    <div class="action" onclick="demoAction('Add Money')">
+      <span>➕</span>Add Money
     </div>
-  </section>
-
-  <section class="section">
-    <div class="section-heading">
-      <h3>Quick Actions</h3>
+    <div class="action" onclick="demoAction('Withdraw')">
+      <span>🏧</span>Withdraw
     </div>
-    <div class="quick-grid">
-      <button class="quick-item" onclick="showMessage('Transfer service coming soon.')">
-        <div class="quick-icon">⇄</div><span>Transfer</span>
-      </button>
-      <button class="quick-item" onclick="showMessage('Add Money service coming soon.')">
-        <div class="quick-icon">＋</div><span>Add Money</span>
-      </button>
-      <button class="quick-item" onclick="showMessage('Withdraw service coming soon.')">
-        <div class="quick-icon">⇩</div><span>Withdraw</span>
-      </button>
-      <button class="quick-item" onclick="showMessage('Transaction history opened.')">
-        <div class="quick-icon">◷</div><span>History</span>
-      </button>
+    <div class="action" onclick="demoAction('Cards')">
+      <span>💳</span>Cards
     </div>
-  </section>
+  </div>
 
-  <section class="promo">
-    <div>
-      <h3>Welcome to OFUMA BANK</h3>
-      <p>Banking made simple, secure and convenient.</p>
-    </div>
-    <div class="promo-icon">🏦</div>
-  </section>
+  <p class="section-title">Services</p>
+  <div class="service-list">
+    <div class="service" onclick="demoAction('Airtime')"><span>📱</span>Airtime</div>
+    <div class="service" onclick="demoAction('Data')"><span>🌐</span>Data</div>
+    <div class="service" onclick="demoAction('Electricity')"><span>💡</span>Electricity</div>
+    <div class="service" onclick="demoAction('TV')"><span>📺</span>TV</div>
+    <div class="service" onclick="demoAction('Loans')"><span>💰</span>Loans</div>
+    <div class="service" onclick="demoAction('Savings')"><span>🐖</span>Savings</div>
+    <div class="service" onclick="demoAction('Verification')"><span>🪪</span>Verification</div>
+    <div class="service" onclick="demoAction('Live Chat')"><span>💬</span>Live Chat</div>
+    <div class="service" onclick="demoAction('More Services')"><span>⋯</span>More</div>
+  </div>
 
-  <section class="section">
-    <div class="section-heading">
-      <h3>Our Services</h3>
-      <button onclick="showMessage('All services selected.')">See All</button>
-    </div>
+  <p class="section-title">Recent Transactions</p>
+  <div class="transaction">No transactions yet.</div>
 
-    <div class="services-grid">
-      <button class="service" onclick="showMessage('Airtime purchase coming soon.')">
-        <div class="quick-icon">📱</div><span>Airtime</span>
-      </button>
-      <button class="service" onclick="showMessage('Data purchase coming soon.')">
-        <div class="quick-icon">🌐</div><span>Data</span>
-      </button>
-      <button class="service" onclick="showMessage('Electricity payment coming soon.')">
-        <div class="quick-icon">💡</div><span>Electricity</span>
-      </button>
-      <button class="service" onclick="showMessage('TV payment coming soon.')">
-        <div class="quick-icon">📺</div><span>TV</span>
-      </button>
-      <button class="service" onclick="showMessage('Savings service coming soon.')">
-        <div class="quick-icon">🐖</div><span>Savings</span>
-      </button>
-      <button class="service" onclick="showMessage('Loan service coming soon.')">
-        <div class="quick-icon">💰</div><span>Loans</span>
-      </button>
-      <button class="service" onclick="showMessage('Card service coming soon.')">
-        <div class="quick-icon">💳</div><span>Cards</span>
-      </button>
-      <button class="service" onclick="showMessage('More services coming soon.')">
-        <div class="quick-icon">•••</div><span>More</span>
-      </button>
-    </div>
-  </section>
-
-  <section class="section" id="transactions">
-    <div class="section-heading">
-      <h3>Recent Transactions</h3>
-      <button onclick="showHistory()">See All</button>
-    </div>
-
-    <div>
-      <div class="transaction">
-        <div class="tx-left">
-          <div class="tx-icon">⇧</div>
-          <div>
-            <div class="tx-name">Transfer</div>
-            <div class="tx-date">Today · 10:45 AM</div>
-          </div>
-        </div>
-        <div class="tx-amount debit">-₦5,000.00</div>
-      </div>
-
-      <div class="transaction">
-        <div class="tx-left">
-          <div class="tx-icon">＋</div>
-          <div>
-            <div class="tx-name">Money Received</div>
-            <div class="tx-date">Yesterday · 2:30 PM</div>
-          </div>
-        </div>
-        <div class="tx-amount credit">+₦20,000.00</div>
-      </div>
-
-      <div class="transaction">
-        <div class="tx-left">
-          <div class="tx-icon">📱</div>
-          <div>
-            <div class="tx-name">Airtime</div>
-            <div class="tx-date">Yesterday · 9:15 AM</div>
-          </div>
-        </div>
-        <div class="tx-amount debit">-₦1,000.00</div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<nav class="bottom-nav">
-  <button class="nav-item active" onclick="setActive(this,'Home')">
-    <b>⌂</b>Home
-  </button>
-  <button class="nav-item" onclick="setActive(this,'Transfers')">
-    <b>⇄</b>Transfers
-  </button>
-  <button class="nav-item" onclick="setActive(this,'Finance')">
-    <b>◈</b>Finance
-  </button>
-  <button class="nav-item" onclick="setActive(this,'Support')">
-    <b>☏</b>Support
-  </button>
-  <button class="nav-item" onclick="setActive(this,'Account')">
-    <b>♙</b>Account
-  </button>
-</nav>
-
-<div class="toast" id="toast"></div>
+  <div class="bottom-nav">
+    <span>🏠 Home</span>
+    <span onclick="demoAction('History')">📋 History</span>
+    <span onclick="demoAction('Support')">💬 Support</span>
+    <span onclick="logout()">🚪 Logout</span>
+  </div>
+</section>
 
 <script>
-let balanceVisible = true;
-const actualBalance = "₦250,000.00";
-
-function toggleBalance(){
-  balanceVisible = !balanceVisible;
-  document.getElementById("balance").textContent =
-    balanceVisible ? actualBalance : "••••••••";
-  document.getElementById("eyeButton").textContent =
-    balanceVisible ? "◉" : "◎";
-}
-
-function showMessage(message){
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.style.display = "block";
-  clearTimeout(window.toastTimer);
-  window.toastTimer = setTimeout(()=>{
-    toast.style.display = "none";
-  },2500);
-}
-
-function showHistory(){
-  document.getElementById("transactions").scrollIntoView({
-    behavior:"smooth"
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
   });
+
+  document.getElementById(screenId).classList.add('active');
 }
 
-function setActive(button,section){
-  document.querySelectorAll(".nav-item").forEach(item=>{
-    item.classList.remove("active");
-  });
-  button.classList.add("active");
+let pendingPhone = '';
 
-  if(section==="Home"){
-    window.scrollTo({top:0,behavior:"smooth"});
-  }else if(section==="Finance"){
-    showMessage("Finance services coming soon.");
-  }else if(section==="Transfers"){
-    showMessage("Transfers coming soon.");
-  }else if(section==="Support"){
-    showMessage("Customer support coming soon.");
-  }else if(section==="Account"){
-    showMessage("Account profile coming soon.");
+function validNigerianPhone(phone) {
+  return /^0[789][01]\d{8}$/.test(phone);
+}
+
+function requestOTP(event) {
+  event.preventDefault();
+
+  const phone = document.getElementById('registerPhone').value.trim();
+
+  if (!validNigerianPhone(phone)) {
+    alert('Enter a valid Nigerian mobile number.');
+    return;
   }
+
+  pendingPhone = phone;
+  showScreen('otp');
 }
 
-/* Demo customer information.
-   Connect this to your secure backend before production. */
-const customer = {
-  name:"Customer",
-  phone:"08012345678"
-};
+function verifyOTP(event) {
+  event.preventDefault();
 
-document.getElementById("customerName").textContent =
-  customer.name + " 👋";
-document.getElementById("profileInitial").textContent =
-  customer.name.charAt(0).toUpperCase();
+  alert(
+    'OTP verification is not connected yet. Connect an SMS provider and secure backend before enabling account registration.'
+  );
+}
 
-/* Demo display only: remove the first zero from the phone number. */
-document.getElementById("accountNumber").textContent =
-  customer.phone.startsWith("0")
-  ? customer.phone.substring(1)
-  : customer.phone;
+function finishRegistration(event) {
+  event.preventDefault();
+
+  const password = document.getElementById('newPassword').value;
+  const confirm = document.getElementById('confirmPassword').value;
+
+  if (password !== confirm) {
+    alert('Passwords do not match.');
+    return;
+  }
+
+  alert('Secure account creation is not connected yet.');
+}
+
+function loginUser(event) {
+  event.preventDefault();
+
+  const phone = document.getElementById('loginPhone').value.trim();
+
+  if (!validNigerianPhone(phone)) {
+    alert('Enter a valid Nigerian mobile number.');
+    return;
+  }
+
+  alert('Login authentication is not connected yet. A secure backend is required.');
+}
+
+function demoAction(service) {
+  alert(service + ' will be available when the banking services are connected.');
+}
+
+function logout() {
+  showScreen('login');
+}
+
+setTimeout(() => {
+  showScreen('login');
+}, 3000);
 </script>
 
 </body>
