@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Withdraw - OFUMA BANK</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  color: #17213a;
+  padding: 25px 20px;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.back {
+  width: auto;
+  margin: 0;
+  padding: 10px 14px;
+  background: #eaf1ff;
+  color: #0752c5;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.subtitle {
+  color: #78839a;
+  line-height: 1.5;
+  margin: 10px 0 25px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.methods {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.method {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid #dce2ed;
+  border-radius: 12px;
+  cursor: pointer;
+  background: white;
+}
+
+.method:has(input:checked) {
+  border: 2px solid #0752c5;
+  background: #f4f8ff;
+}
+
+.method input {
+  width: 18px;
+  height: 18px;
+  accent-color: #0752c5;
+}
+
+.method-icon {
+  font-size: 25px;
+}
+
+.method strong {
+  display: block;
+  color: #073b91;
+  margin-bottom: 5px;
+}
+
+.method small {
+  color: #78839a;
+  line-height: 1.4;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 18px 0 9px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #dce2ed;
+  border-radius: 10px;
+  font-size: 16px;
+  background: white;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #0752c5;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 10px;
+  background: #0752c5;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.notice {
+  background: #fff7e5;
+  color: #795500;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+.hidden {
+  display: none;
+}
+
+.result {
+  background: #eaf1ff;
+  color: #073b91;
+  padding: 16px;
+  border-radius: 10px;
+  margin-top: 18px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <button class="back" onclick="window.location.href='index.html'">
+      ← Back
+    </button>
+    <h1>Withdraw Money</h1>
+  </div>
+
+  <p class="subtitle">
+    Choose how you want to withdraw money from your OFUMA BANK account.
+  </p>
+
+  <div class="card">
+
+    <p class="section-title">Select Withdrawal Method</p>
+
+    <div class="methods">
+
+      <label class="method">
+        <input type="radio" name="withdrawMethod"
+          value="Bank Transfer" onchange="showMethod()">
+        <span class="method-icon">🏦</span>
+        <span>
+          <strong>Withdraw to Bank</strong>
+          <small>Transfer money to another Nigerian bank account.</small>
+        </span>
+      </label>
+
+      <label class="method">
+        <input type="radio" name="withdrawMethod"
+          value="ATM Withdrawal" onchange="showMethod()">
+        <span class="method-icon">💳</span>
+        <span>
+          <strong>ATM Withdrawal</strong>
+          <small>Access cash using an eligible OFUMA BANK debit card.</small>
+        </span>
+      </label>
+
+      <label class="method">
+        <input type="radio" name="withdrawMethod"
+          value="Agent Withdrawal" onchange="showMethod()">
+        <span class="method-icon">🏪</span>
+        <span>
+          <strong>Agent Withdrawal</strong>
+          <small>Collect cash through an approved OFUMA BANK agent.</small>
+        </span>
+      </label>
+
+    </div>
+
+    <form onsubmit="reviewWithdrawal(event)">
+
+      <label>Withdrawal Amount (₦)</label>
+      <input
+        type="number"
+        id="amount"
+        placeholder="Enter amount"
+        min="1"
+        step="1"
+        required
+      >
+
+      <div id="bankFields" class="hidden">
+
+        <label>Select Bank</label>
+        <select id="bank">
+          <option value="">Select bank</option>
+          <option>Access Bank</option>
+          <option>First Bank</option>
+          <option>GTBank</option>
+          <option>UBA</option>
+          <option>Zenith Bank</option>
+          <option>OPay</option>
+          <option>PalmPay</option>
+          <option>Moniepoint</option>
+          <option>Other Bank</option>
+        </select>
+
+        <label>Account Number</label>
+        <input
+          type="text"
+          id="account"
+          placeholder="Enter 10-digit account number"
+          maxlength="10"
+          inputmode="numeric"
+        >
+
+        <label>Account Name</label>
+        <input
+          type="text"
+          id="accountName"
+          placeholder="Enter account name"
+        >
+
+      </div>
+
+      <div id="atmFields" class="hidden">
+        <p class="notice">
+          ATM withdrawal will require an eligible OFUMA BANK debit card
+          and supported ATM services. Card and ATM integration is not
+          connected yet.
+        </p>
+      </div>
+
+      <div id="agentFields" class="hidden">
+
+        <label>Agent Location or Agent ID</label>
+        <input
+          type="text"
+          id="agent"
+          placeholder="Enter agent ID or location"
+        >
+
+        <p class="notice">
+          Cash collection will only be available through approved OFUMA
+          BANK agents after agent services are connected.
+        </p>
+
+      </div>
+
+      <button type="submit">Review Withdrawal</button>
+
+    </form>
+
+    <div id="result" class="result hidden"></div>
+
+    <div class="notice">
+      Demonstration only. No money will be deducted, transferred or paid
+      out. Live withdrawals require secure banking and payment integration.
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function showMethod() {
+  const selected = document.querySelector(
+    'input[name="withdrawMethod"]:checked'
+  );
+
+  document.getElementById('bankFields').classList.add('hidden');
+  document.getElementById('atmFields').classList.add('hidden');
+  document.getElementById('agentFields').classList.add('hidden');
+
+  if (!selected) return;
+
+  if (selected.value === 'Bank Transfer') {
+    document.getElementById('bankFields').classList.remove('hidden');
+  }
+
+  if (selected.value === 'ATM Withdrawal') {
+    document.getElementById('atmFields').classList.remove('hidden');
+  }
+
+  if (selected.value === 'Agent Withdrawal') {
+    document.getElementById('agentFields').classList.remove('hidden');
+  }
+
+  document.getElementById('result').classList.add('hidden');
+}
+
+function reviewWithdrawal(event) {
+  event.preventDefault();
+
+  const selected = document.querySelector(
+    'input[name="withdrawMethod"]:checked'
+  );
+
+  if (!selected) {
+    alert('Please select a withdrawal method.');
+    return;
+  }
+
+  const amount = Number(document.getElementById('amount').value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert('Enter a valid withdrawal amount.');
+    return;
+  }
+
+  let details = '';
+
+  if (selected.value === 'Bank Transfer') {
+    const bank = document.getElementById('bank').value;
+    const account = document.getElementById('account').value.trim();
+    const accountName = document.getElementById('accountName').value.trim();
+
+    if (!bank || !/^\d{10}$/.test(account) || !accountName) {
+      alert('Please enter valid bank and recipient details.');
+      return;
+    }
+
+    details =
+      'Bank: ' + bank + '<br>' +
+      'Account Number: ' + account + '<br>' +
+      'Account Name: ' + accountName;
+  }
+
+  if (selected.value === 'Agent Withdrawal') {
+    const agent = document.getElementById('agent').value.trim();
+
+    if (!agent) {
+      alert('Enter an agent ID or location.');
+      return;
+    }
+
+    details = 'Agent ID or Location: ' + escapeHTML(agent);
+  }
+
+  if (selected.value === 'ATM Withdrawal') {
+    details = 'ATM card and withdrawal service required.';
+  }
+
+  document.getElementById('result').innerHTML =
+    '<strong>Withdrawal Review</strong><br><br>' +
+    'Method: ' + selected.value + '<br>' +
+    'Amount: ₦' + amount.toLocaleString('en-NG') + '<br>' +
+    details + '<br><br>' +
+    '<strong>Demonstration only. No withdrawal has been processed.</strong>';
+
+  document.getElementById('result').classList.remove('hidden');
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, function(char) {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[char];
+  });
+}
+</script>
+
+</body>
+</html>
