@@ -536,7 +536,6 @@ function showScreen(id) {
   });
 
   const screen = document.getElementById(id);
-
   if (screen) screen.classList.add('active');
 }
 
@@ -598,17 +597,16 @@ function requireSupabase() {
     alert('The connection service did not load. Please refresh the page and try again.');
     return false;
   }
-
   return true;
 }
 
 function getFunctionError(error, data) {
   if (data && data.error) return data.error;
   if (error && error.message) return error.message;
-  return 'The request could not be completed. Please try again.';
+  return 'The server could not complete the request.';
 }
 
-/* SEND OTP USING MESSAGE CENTRAL */
+/* SEND OTP DIRECTLY THROUGH MESSAGE CENTRAL EDGE FUNCTION */
 async function requestOTP(event) {
   event.preventDefault();
 
@@ -634,20 +632,12 @@ async function requestOTP(event) {
       await supabaseClient.functions.invoke(
         'send-messagecentral-otp',
         {
-          body: {
-            phone: phone
-          }
+          body: { phone: phone }
         }
       );
 
-    if (error) {
+    if (error || !data || data.success !== true || !data.verificationId) {
       throw new Error(getFunctionError(error, data));
-    }
-
-    if (!data || !data.success || !data.verificationId) {
-      throw new Error(
-        getFunctionError(null, data)
-      );
     }
 
     sessionStorage.setItem('ofuma_pending_phone', phone);
@@ -656,13 +646,11 @@ async function requestOTP(event) {
       String(data.verificationId)
     );
 
-    sessionStorage.removeItem('ofuma_pending_otp');
-
     document.getElementById('otpCode').value = '';
 
     showScreen('otp');
 
-    alert('OTP sent successfully. Check your phone.');
+    alert('OTP sent successfully. Please check your phone.');
 
   } catch (error) {
     console.error('Message Central OTP error:', error);
@@ -673,9 +661,11 @@ async function requestOTP(event) {
   }
 }
 
-/* SAVE OTP AND CONTINUE TO PASSWORD SETUP */
+/* COLLECT OTP; SERVER WILL VERIFY IT DURING ACCOUNT CREATION */
 async function verifyOTP(event) {
   event.preventDefault();
+
+  const button = event.submitter;
 
   const phone = sessionStorage.getItem('ofuma_pending_phone');
   const verificationId =
@@ -684,7 +674,7 @@ async function verifyOTP(event) {
   const code = document.getElementById('otpCode').value.trim();
 
   if (!phone || !verificationId) {
-    alert('Please start registration again.');
+    alert('Your OTP session has expired. Please request a new OTP.');
     showScreen('register');
     return;
   }
@@ -694,15 +684,59 @@ async function verifyOTP(event) {
     return;
   }
 
-  sessionStorage.setItem('ofuma_pending_otp', code);
+  sessionStorage.setItem('ofuma_pending_code', code);
 
-  document.getElementById('newPassword').value = '';
-  document.getElementById('confirmPassword').value = '';
+  button.disabled = true;
+  button.textContent = 'Continuing...';
 
   showScreen('passwordSetup');
+
+  button.disabled = false;
+  button.textContent = 'Continue';
 }
 
-/* VERIFY OTP AND CREATE CUSTOMER ACCOUNT SECURELY */
+/* RESEND OTP THROUGH MESSAGE CENTRAL */
+async function resendOTP() {
+  if (!requireSupabase()) return;
+
+  const phone = sessionStorage.getItem('ofuma_pending_phone');
+
+  if (!phone) {
+    alert('Please start registration again.');
+    showScreen('register');
+    return;
+  }
+
+  try {
+    const { data, error } =
+      await supabaseClient.functions.invoke(
+        'send-messagecentral-otp',
+        {
+          body: { phone: phone }
+        }
+      );
+
+    if (error || !data || data.success !== true || !data.verificationId) {
+      throw new Error(getFunctionError(error, data));
+    }
+
+    sessionStorage.setItem(
+      'ofuma_verification_id',
+      String(data.verificationId)
+    );
+
+    document.getElementById('otpCode').value = '';
+    sessionStorage.removeItem('ofuma_pending_code');
+
+    alert('A new OTP has been sent. Please check your phone.');
+
+  } catch (error) {
+    console.error('Resend OTP error:', error);
+    alert('Could not resend OTP: ' + error.message);
+  }
+}
+
+/* VERIFY OTP AND CREATE CUSTOMER THROUGH SECURE EDGE FUNCTION */
 async function finishRegistration(event) {
   event.preventDefault();
 
@@ -711,14 +745,10 @@ async function finishRegistration(event) {
   const button = event.submitter;
 
   try {
-    const phone =
-      sessionStorage.getItem('ofuma_pending_phone');
-
+    const phone = sessionStorage.getItem('ofuma_pending_phone');
     const verificationId =
       sessionStorage.getItem('ofuma_verification_id');
-
-    const code =
-      sessionStorage.getItem('ofuma_pending_otp');
+    const code = sessionStorage.getItem('ofuma_pending_code');
 
     const password =
       document.getElementById('newPassword').value;
@@ -727,7 +757,7 @@ async function finishRegistration(event) {
       document.getElementById('confirmPassword').value;
 
     if (!phone || !verificationId || !code) {
-      throw new Error('Your registration session has expired. Please start again.');
+      throw new Error('Registration details are missing. Please request a new OTP.');
     }
 
     if (password.length < 8) {
@@ -754,39 +784,30 @@ async function finishRegistration(event) {
         }
       );
 
-    if (error) {
+    if (error || !data || data.success !== true) {
       throw new Error(getFunctionError(error, data));
     }
 
-    if (!data || data.success !== true) {
-      throw new Error(getFunctionError(null, data));
-    }
-
-    /* Sign the customer in after secure account creation */
+    /* SIGN IN AFTER THE SECURE REGISTRATION FUNCTION CREATES THE USER */
     const { data: loginData, error: loginError } =
       await supabaseClient.auth.signInWithPassword({
         phone: phone,
         password: password
       });
 
-    if (loginError) {
-      throw new Error(
-        'Your account was created, but automatic sign-in failed. Please sign in using your phone number and password. ' +
-        loginError.message
-      );
-    }
+    if (loginError) throw loginError;
 
-    if (!loginData.user || !loginData.session) {
-      throw new Error('Account created, but a sign-in session was not returned. Please sign in.');
+    if (!loginData.user) {
+      throw new Error('Account was created, but automatic sign-in failed. Please sign in.');
     }
 
     sessionStorage.removeItem('ofuma_pending_phone');
     sessionStorage.removeItem('ofuma_verification_id');
-    sessionStorage.removeItem('ofuma_pending_otp');
+    sessionStorage.removeItem('ofuma_pending_code');
 
+    document.getElementById('otpCode').value = '';
     document.getElementById('newPassword').value = '';
     document.getElementById('confirmPassword').value = '';
-    document.getElementById('otpCode').value = '';
 
     loadDashboard(loginData.user);
 
@@ -798,55 +819,6 @@ async function finishRegistration(event) {
   } finally {
     button.disabled = false;
     button.textContent = 'Create Account';
-  }
-}
-
-/* RESEND MESSAGE CENTRAL OTP */
-async function resendOTP() {
-  if (!requireSupabase()) return;
-
-  const phone =
-    sessionStorage.getItem('ofuma_pending_phone');
-
-  if (!phone) {
-    alert('Please start registration again.');
-    showScreen('register');
-    return;
-  }
-
-  try {
-    const { data, error } =
-      await supabaseClient.functions.invoke(
-        'send-messagecentral-otp',
-        {
-          body: {
-            phone: phone
-          }
-        }
-      );
-
-    if (error) {
-      throw new Error(getFunctionError(error, data));
-    }
-
-    if (!data || !data.success || !data.verificationId) {
-      throw new Error(getFunctionError(null, data));
-    }
-
-    sessionStorage.setItem(
-      'ofuma_verification_id',
-      String(data.verificationId)
-    );
-
-    sessionStorage.removeItem('ofuma_pending_otp');
-
-    document.getElementById('otpCode').value = '';
-
-    alert('A new OTP has been sent. Use the latest code.');
-
-  } catch (error) {
-    console.error('Resend OTP error:', error);
-    alert('Could not resend OTP: ' + error.message);
   }
 }
 
@@ -934,7 +906,6 @@ function demoAction(service) {
   alert(service + ' will be available when the required services are connected.');
 }
 
-/* LOGOUT */
 async function logout() {
   if (!requireSupabase()) return;
 
@@ -945,19 +916,18 @@ async function logout() {
 
     sessionStorage.removeItem('ofuma_pending_phone');
     sessionStorage.removeItem('ofuma_verification_id');
-    sessionStorage.removeItem('ofuma_pending_otp');
+    sessionStorage.removeItem('ofuma_pending_code');
 
     document.getElementById('loginPassword').value = '';
 
     showScreen('login');
 
   } catch (error) {
-    console.error('Logout error:', error);
+    console.error(error);
     alert('Logout failed: ' + error.message);
   }
 }
 
-/* START APPLICATION */
 async function initializeApp() {
   showScreen('splash');
 
