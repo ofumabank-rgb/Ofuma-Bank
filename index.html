@@ -170,6 +170,8 @@ button {
   margin: 20px 0 15px;
 }
 
+/* QUICK ACTIONS */
+
 .actions {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -190,6 +192,64 @@ button {
   font-size: 24px;
   margin-bottom: 8px;
 }
+
+/* NEW SEND MONEY SECTION */
+
+.transfer-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.transfer-option {
+  background: white;
+  border: 1px solid #e4eaf4;
+  border-radius: 14px;
+  padding: 18px 12px;
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  transition: .2s;
+}
+
+.transfer-option:active {
+  transform: scale(.97);
+}
+
+.transfer-option .transfer-icon {
+  width: 45px;
+  height: 45px;
+  background: #eaf1ff;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+  margin-bottom: 13px;
+}
+
+.transfer-option strong {
+  display: block;
+  color: #073b91;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.transfer-option p {
+  color: #7b8497;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.transfer-option .arrow {
+  display: block;
+  color: #0752c5;
+  font-size: 20px;
+  text-align: right;
+  margin-top: 10px;
+}
+
+/* SERVICES */
 
 .service-list {
   display: grid;
@@ -218,6 +278,7 @@ button {
   border-radius: 12px;
   margin-bottom: 10px;
   font-size: 14px;
+  cursor: pointer;
 }
 
 .bottom-nav {
@@ -232,6 +293,20 @@ button {
 
 .bottom-nav span {
   cursor: pointer;
+}
+
+@media (max-width: 360px) {
+  .actions {
+    gap: 7px;
+  }
+
+  .transfer-options {
+    gap: 8px;
+  }
+
+  .transfer-option {
+    padding: 14px 9px;
+  }
 }
 </style>
 </head>
@@ -391,7 +466,7 @@ button {
   <p class="section-title">Quick Actions</p>
 
   <div class="actions">
-    <div class="action" onclick="demoAction('Transfer')">
+    <div class="action" onclick="openTransferOptions()">
       <span>💸</span>Transfer
     </div>
 
@@ -408,9 +483,48 @@ button {
     </div>
   </div>
 
+  <!-- NEW TRANSFER OPTIONS ON MAIN DASHBOARD -->
+
+  <p class="section-title" id="transferOptions">
+    Send Money
+  </p>
+
+  <div class="transfer-options">
+
+    <div class="transfer-option"
+         onclick="window.location.href='internal-transfer.html'">
+
+      <div class="transfer-icon">🏦</div>
+
+      <strong>OFUMA Transfer</strong>
+
+      <p>
+        Send money instantly to another OFUMA BANK customer.
+      </p>
+
+      <span class="arrow">→</span>
+    </div>
+
+    <div class="transfer-option"
+         onclick="window.location.href='transfer.html'">
+
+      <div class="transfer-icon">💸</div>
+
+      <strong>Other Banks</strong>
+
+      <p>
+        Transfer to OPay, PalmPay, Moniepoint and other banks.
+      </p>
+
+      <span class="arrow">→</span>
+    </div>
+
+  </div>
+
   <p class="section-title">Services</p>
 
   <div class="service-list">
+
     <div class="service" onclick="demoAction('Airtime')">
       <span>📱</span>Airtime
     </div>
@@ -446,18 +560,27 @@ button {
     <div class="service" onclick="demoAction('More Services')">
       <span>⋯</span>More
     </div>
+
   </div>
 
   <p class="section-title">Recent Transactions</p>
 
-  <div class="transaction">
+  <div class="transaction" onclick="window.location.href='history.html'">
     No transactions yet.
+    <p style="color:#0752c5;font-size:12px;margin-top:8px;">
+      View transaction history →
+    </p>
   </div>
 
   <div class="bottom-nav">
     <span onclick="showScreen('dashboard')">🏠 Home</span>
-    <span onclick="demoAction('History')">📋 History</span>
+
+    <span onclick="window.location.href='history.html'">
+      📋 History
+    </span>
+
     <span onclick="demoAction('Support')">💬 Support</span>
+
     <span onclick="logout()">🚪 Logout</span>
   </div>
 
@@ -529,6 +652,13 @@ function loginUser(event) {
 
 function openVerification() {
   window.location.href = 'verification.html';
+}
+
+function openTransferOptions() {
+  document.getElementById('transferOptions').scrollIntoView({
+    behavior: 'smooth',
+    block: 'center'
+  });
 }
 
 function demoAction(service) {
